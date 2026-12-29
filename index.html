@@ -43,12 +43,15 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
   <nav class="tabs" id="tabs" aria-label="Catégories">
-    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="favorites">Favoris</button>
+    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance</button><button class="tab" data-cat="favorites">Favoris</button>
   </nav>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite">
     <a class="tile" href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">🇨🇭</div></div><strong>RTS Play</strong><small>Télévision et replay suisses</small><span class="tag">Suisse</span></a>
     <a class="tile" href="https://www.arte.tv/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">A</div></div><strong>ARTE</strong><small>Culture, cinéma et documentaires</small><span class="tag">Gratuit</span></a>
+    <a class="tile" href="https://pleyr.net/en" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">▶</div></div><strong>Pleyr – lecteur IPTV web</strong><small>Lecteur M3U dans le navigateur</small><span class="tag">IPTV</span></a>
+    <a class="tile" href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Bitcoin – BTC/USD</strong><small>Cours et graphique TradingView</small><span class="tag">Finance</span></a>
+    <a class="tile" href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">500</div></div><strong>S&P 500</strong><small>Indice américain</small><span class="tag">Finance</span></a>
     <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">▶</div></div><strong>YouTube</strong><small>Vidéos et créateurs</small><span class="tag">Vidéo</span></a>
     <a class="tile" href="https://radio.garden/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">◉</div></div><strong>Radio Garden</strong><small>Radios du monde entier</small><span class="tag">Radio</span></a>
     <a class="tile" href="https://www.waze.com/live-map/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">➤</div></div><strong>Waze</strong><small>Navigation et trafic en temps réel</small><span class="tag">Navigation</span></a>
@@ -56,7 +59,7 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.7.4 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.8 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -93,6 +96,8 @@ const defaults = [
  {id:"nostalgie",name:"Nostalgie",desc:"Les plus grands tubes et la radio en direct",url:"https://www.nostalgie.fr/radio",cat:"audio",icon:"♫",tag:"Direct"},
  {id:"rfi",name:"RFI",desc:"Radio et actualité internationale",url:"https://www.rfi.fr/",cat:"audio",icon:"R",tag:"Radio"},
  {id:"iptv-private-player",name:"Mon lecteur IPTV privé",desc:"Charger votre playlist M3U personnelle",url:"#iptv-player",cat:"iptv",icon:"▣",tag:"Privé – session"},
+ {id:"pleyr-iptv",name:"Pleyr – lecteur IPTV web",desc:"Lecteur M3U dans le navigateur, playlist chargée localement",url:"https://pleyr.net/en",cat:"iptv",icon:"▶",tag:"Web · sans compte"},
+
  {id:"iptv-legal-fr",name:"TV gratuite légale – français",desc:"Flux gratuits publiés par leurs ayants droit, français",url:"https://biskyt.github.io/legalFreeIPTVplaylist/languages/fra.m3u",cat:"iptv",icon:"🇫🇷",tag:"Sélection légale"},
  {id:"iptv-legal-live",name:"TV gratuite légale – direct",desc:"Chaînes live gratuites et autorisées par leurs diffuseurs",url:"https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u",cat:"iptv",icon:"📺",tag:"Sélection légale"},
  {id:"iptv-org-ch",name:"Chaînes publiques – Suisse",desc:"Playlist communautaire des chaînes disponibles en Suisse",url:"https://iptv-org.github.io/iptv/countries/ch.m3u",cat:"iptv",icon:"🇨🇭",tag:"Communautaire"},
@@ -103,8 +108,25 @@ const defaults = [
  {id:"cm0102-browser",name:"Championship Manager 01/02",desc:"Jeu complet dans le navigateur, sans compte ni téléchargement",url:"https://cm0102reborn.com/play-cm-01-02-online/",cat:"games",icon:"⚽",tag:"Jouable en ligne"},
  {id:"crypto-trone-channel",name:"Crypto Le Trône",desc:"Toutes les vidéos de la chaîne YouTube",url:"https://www.youtube.com/@CryptoLeTrone/videos",cat:"podcast",icon:"₿",tag:"YouTube"},
  {id:"quran-alafasy-full",name:"Coran complet – Mishary Alafasy",desc:"Playlist YouTube du Coran complet",url:"https://www.youtube.com/playlist?list=PLoqNzfHlA__knCeUoKUHjQfZpUL6mj64w",cat:"islam",icon:"☾",tag:"114 sourates"},
+
+ {id:"tv-btc",name:"Bitcoin – BTC/USD",desc:"Cours et graphique TradingView",url:"https://www.tradingview.com/symbols/BTCUSD/",cat:"finance",icon:"₿",tag:"Crypto · BTC"},
+ {id:"tv-eth",name:"Ethereum – ETH/USD",desc:"Cours et graphique TradingView",url:"https://www.tradingview.com/symbols/ETHUSD/",cat:"finance",icon:"Ξ",tag:"Crypto · ETH"},
+ {id:"tv-sp500",name:"S&P 500",desc:"Indice américain de référence",url:"https://www.tradingview.com/symbols/SPX/",cat:"finance",icon:"500",tag:"Indice US"},
+ {id:"tv-nasdaq",name:"NASDAQ Composite",desc:"Indice des valeurs technologiques",url:"https://www.tradingview.com/symbols/NASDAQ-IXIC/",cat:"finance",icon:"N",tag:"Indice US"},
+ {id:"tv-dxy",name:"Dollar Index – DXY",desc:"Force du dollar américain face à un panier de devises",url:"https://www.tradingview.com/symbols/TVC-DXY/",cat:"finance",icon:"$",tag:"Dollar US"},
+ {id:"tv-usdchf",name:"USD / CHF",desc:"Taux de change dollar – franc suisse",url:"https://www.tradingview.com/symbols/USDCHF/",cat:"finance",icon:"CHF",tag:"Forex"},
+ {id:"tv-eurusd",name:"EUR / USD",desc:"Taux de change euro – dollar",url:"https://www.tradingview.com/symbols/EURUSD/",cat:"finance",icon:"€",tag:"Forex"},
+ {id:"tv-gold",name:"Or – XAU/USD",desc:"Cours de l'or en dollars",url:"https://www.tradingview.com/symbols/XAUUSD/",cat:"finance",icon:"Au",tag:"Matières premières"},
+ {id:"tv-oil",name:"Pétrole WTI",desc:"Cours du pétrole américain",url:"https://www.tradingview.com/symbols/NYMEX-CL1!/",cat:"finance",icon:"OIL",tag:"Matières premières"},
+ {id:"x-reuters",name:"Reuters",desc:"Actualité internationale et marchés",url:"https://x.com/Reuters",cat:"finance",icon:"R",tag:"X · information"},
+ {id:"x-bloomberg",name:"Bloomberg Markets",desc:"Actualité et analyse des marchés",url:"https://x.com/markets",cat:"finance",icon:"B",tag:"X · marchés"},
+ {id:"x-cnbc",name:"CNBC",desc:"Actualité économique et financière",url:"https://x.com/CNBC",cat:"finance",icon:"C",tag:"X · marchés"},
+ {id:"x-nasdaq",name:"Nasdaq",desc:"Actualités et informations de marché",url:"https://x.com/Nasdaq",cat:"finance",icon:"N",tag:"X · bourse"},
+ {id:"x-coindesk",name:"CoinDesk",desc:"Actualité crypto et actifs numériques",url:"https://x.com/CoinDesk",cat:"finance",icon:"₿",tag:"X · crypto"},
+ {id:"x-coinbureau",name:"Coin Bureau",desc:"Analyses et pédagogie crypto",url:"https://x.com/coinbureau",cat:"finance",icon:"₿",tag:"X · analyse"},
+ {id:"x-saylor",name:"Michael Saylor",desc:"Bitcoin et stratégie de trésorerie – opinion très orientée BTC",url:"https://x.com/saylor",cat:"finance",icon:"₿",tag:"X · opinion"},
 ];
-const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",favorites:"Mes favoris"};
+const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",finance:"Finance & marchés",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
@@ -113,7 +135,7 @@ function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.hr
 function allLinks(){return [...defaults,...custom]}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const featured=["rts","arte","youtube","iptv-private-player","radio","waze","cm0102-browser"];
+ const featured=["rts","arte","youtube","pleyr-iptv","radio","waze","tv-btc","tv-sp500"];
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
