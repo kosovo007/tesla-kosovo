@@ -31,6 +31,17 @@ main{width:min(1180px,100%);margin:auto;padding:22px clamp(14px,3vw,36px) 48px}
 @media(max-width:480px){.weather-panel{padding:11px}.weather-temp{font-size:22px}.weather-icon{font-size:26px}.weather-right{font-size:10px}}
 
 @media(max-width:700px){.market-links{grid-template-columns:repeat(2,minmax(0,1fr))}.market-panel{padding:10px}}
+
+.quick-panel{margin:0 0 20px;padding:14px;background:linear-gradient(135deg,#211416,#111);border:1px solid #512326;border-radius:16px}
+.quick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.quick-head strong{font-size:14px;letter-spacing:.4px}.quick-head span{font-size:11px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.quick-link{display:flex;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:var(--text);background:#202020;border:1px solid #383838;border-radius:13px;padding:11px 6px;font-size:12px;font-weight:700}
+.quick-link:active{transform:scale(.97);border-color:var(--red)}
+.quick-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#342022;color:#ff8589;font-size:22px}
+@media(max-width:600px){.quick-panel{padding:11px}.quick-grid{gap:7px}.quick-link{min-height:88px;font-size:11px;padding:9px 3px}.quick-ico{width:38px;height:38px;font-size:20px}}
+@media(max-width:360px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .section-head h2{font-size:19px;margin:0}.section-head span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-decoration:none;color:var(--text);background:linear-gradient(145deg,#202020,#121212);border:1px solid #303030;border-radius:16px;padding:17px;min-height:142px;transition:transform .12s,border-color .12s;cursor:pointer;overflow:hidden}
@@ -80,6 +91,16 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
     <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
     <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div></div>
+  </section>
+  <section class="quick-panel" id="quickPanel" aria-label="Favoris Tesla">
+    <div class="quick-head"><strong>★ Favoris Tesla</strong><span>Accès rapide · grandes zones tactiles</span></div>
+    <div class="quick-grid">
+      <a class="quick-link" href="https://radio.garden/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">◉</span><span>Radio</span></a>
+      <a class="quick-link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">♫</span><span>YouTube Music</span></a>
+      <a class="quick-link" href="https://www.waze.com/live-map/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">➤</span><span>Waze</span></a>
+      <a class="quick-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">📍</span><span>Google Maps</span></a>
+      <a class="quick-link" href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">₿</span><span>BTC / USD</span></a>
+    </div>
   </section>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite">
@@ -179,6 +200,7 @@ function render(){
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
  document.getElementById("weatherPanel").hidden=active!=="home";
+ document.getElementById("quickPanel").hidden=active!=="home";
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
  const grid=document.getElementById("grid");
