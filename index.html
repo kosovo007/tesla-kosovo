@@ -208,7 +208,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
   <nav class="tabs" id="tabs" aria-label="Catégories">
-    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance & actualité</button><button class="tab" data-cat="sport">Sport</button><button class="tab" data-cat="favorites">Favoris</button>
+    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="pause">Pause & détente</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance & actualité</button><button class="tab" data-cat="sport">Sport</button><button class="tab" data-cat="favorites">Favoris</button>
   </nav>
   <section class="market-panel" id="marketPanel" aria-label="Marchés en bref">
     <div class="market-top"><strong>Marchés en bref</strong><span>Cotations indicatives · possibles délais</span></div>
@@ -287,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.23 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.24 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -305,7 +305,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
   <form id="addForm">
     <div class="field"><label for="linkName">Nom du service</label><input id="linkName" maxlength="40" required placeholder="Ex. Ma plateforme TV"></div>
     <div class="field"><label for="linkUrl">Adresse web (https://)</label><input id="linkUrl" type="url" required placeholder="https://exemple.com"></div>
-    <div class="field"><label for="linkCat">Catégorie</label><select id="linkCat"><option value="tv">TV & replay</option><option value="films">Films & streaming</option><option value="iptv">IPTV</option><option value="audio">Radio</option><option value="podcast">Podcasts</option><option value="islam">Islam</option><option value="games">Jeux</option></select></div>
+    <div class="field"><label for="linkCat">Catégorie</label><select id="linkCat"><option value="tv">TV & replay</option><option value="films">Films & streaming</option><option value="iptv">IPTV</option><option value="audio">Radio</option><option value="podcast">Podcasts</option><option value="islam">Islam</option><option value="games">Jeux</option><option value="pause">Pause & détente</option></select></div>
     <p class="hint">Le raccourci est enregistré localement dans ce navigateur. N'ajoutez pas de liens vers des flux ou contenus sans autorisation.</p>
     <div class="modal-actions"><button class="btn" id="cancelDialog" type="button">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div>
   </form>
@@ -317,6 +317,12 @@ const defaults = [
  {id:"arte",name:"ARTE",desc:"Culture, cinéma et documentaires",url:"https://www.arte.tv/",cat:"films",icon:"A",tag:"Gratuit"},
  {id:"pluto",name:"Pluto TV",desc:"Chaînes en direct et à la demande",url:"https://pluto.tv/",cat:"tv",icon:"P",tag:"Selon pays"},
  {id:"youtube",name:"YouTube",desc:"Vidéos et créateurs",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo"},
+ {id:"pause-2048",name:"2048",desc:"Puzzle de chiffres rapide",url:"https://play2048.co/",cat:"pause",icon:"🔢",tag:"Pause · logique"},
+ {id:"pause-snake",name:"Snake",desc:"Le jeu classique du serpent",url:"https://playsnake.org/",cat:"pause",icon:"🐍",tag:"Pause · arcade"},
+ {id:"pause-mines",name:"Démineur",desc:"Jeu de logique et de concentration",url:"https://minesweeper.online/",cat:"pause",icon:"💣",tag:"Pause · réflexion"},
+ {id:"pause-chess",name:"Échecs",desc:"Jouer contre l’ordinateur, sans compte",url:"https://lichess.org/",cat:"pause",icon:"♟️",tag:"Pause · stratégie"},
+ {id:"pause-sudoku",name:"Sudoku",desc:"Grilles de logique à résoudre",url:"https://sudoku.com/",cat:"pause",icon:"数",tag:"Pause · logique"},
+ {id:"pause-quiz",name:"Sporcle",desc:"Quiz de culture générale et sport",url:"https://www.sporcle.com/",cat:"pause",icon:"🧠",tag:"Pause · quiz"},
  {id:"waze",name:"Waze",desc:"Navigation et trafic en temps réel",url:"https://www.waze.com/live-map/",cat:"tools",icon:"➤",tag:"Navigation"},
  {id:"google-maps",name:"Google Maps",desc:"Cartes, itinéraires et lieux à proximité",url:"https://maps.google.com/",cat:"tools",icon:"📍",tag:"Navigation"},
  {id:"radio",name:"Radio Garden",desc:"Radios du monde entier",url:"https://radio.garden/",cat:"audio",icon:"◉",tag:"Radio"},
@@ -376,7 +382,7 @@ const defaults = [
  {id:"x-nasdaq",name:"Nasdaq",desc:"Actualités et informations de marché",url:"https://x.com/Nasdaq",cat:"finance",icon:"N",tag:"X · bourse"},
  {id:"x-coindesk",name:"CoinDesk",desc:"Actualité crypto et actifs numériques",url:"https://x.com/CoinDesk",cat:"finance",icon:"₿",tag:"X · crypto"},
   ];
-const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",finance:"Finance & actualité",sport:"Sport",favorites:"Mes favoris"};
+const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",pause:"Pause & détente",finance:"Finance & actualité",sport:"Sport",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
