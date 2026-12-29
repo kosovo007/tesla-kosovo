@@ -70,6 +70,32 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:132px;padding:13px}.hero{align-items:start}.clock{font-size:11px}.clock strong{font-size:18px}.top{padding:11px 13px}.top-actions .btn{padding:9px 10px;font-size:12px}.brand small{font-size:8px}}
 @media(min-width:1100px){main{padding-top:30px}.tile{min-height:155px;padding:20px}}
 
+
+.weather-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:5px;font-size:10px;color:#8fa0b2}
+.weather-refresh{width:27px;height:27px;border:1px solid #40546a;border-radius:8px;background:#1b2a39;color:#a9d8ff;font-size:18px;line-height:1;cursor:pointer}
+.weather-refresh:active{transform:rotate(35deg)}.weather-refresh.busy{opacity:.55;animation:weatherSpin .8s linear infinite}
+@keyframes weatherSpin{to{transform:rotate(360deg)}}
+#compactBtn[aria-pressed="true"]{border-color:#79c8ff;color:#b7e1ff;background:#172a3c}
+body.compact-mode main{padding-top:12px}
+body.compact-mode .hero{margin:5px 0 12px}
+body.compact-mode .hero h1{font-size:clamp(23px,3.3vw,34px)}
+body.compact-mode .searchbar{margin:12px 0}
+body.compact-mode .tabs{padding-bottom:8px}
+body.compact-mode .market-panel,body.compact-mode .weather-panel,body.compact-mode .quick-panel{margin-bottom:10px;padding:9px}
+body.compact-mode .market-overview{gap:6px;margin:5px 0}
+body.compact-mode .market-overview-item{padding:7px}
+body.compact-mode .market-links{gap:6px;margin-top:5px}
+body.compact-mode .market-link{min-height:48px;padding:8px}
+body.compact-mode .quick-grid{gap:6px}
+body.compact-mode .quick-link{min-height:68px;padding:7px}
+body.compact-mode .quick-ico{width:32px;height:32px;font-size:18px}
+body.compact-mode .grid{gap:9px}
+body.compact-mode .tile{min-height:112px;padding:12px;border-radius:13px}
+body.compact-mode .ico{width:36px;height:36px;font-size:19px}
+body.compact-mode .tile strong{font-size:14px;margin-top:8px}
+body.compact-mode .tile small{font-size:11px}
+@media(max-width:600px){#compactBtn{font-size:0;padding:9px 11px}#compactBtn:before{content:"▤"}}
+
 /* TESLA KOSOVO — interface refresh */
 :root{
  --bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#e82127;--red2:#ff555d;
@@ -139,7 +165,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
 <body>
 <header class="top">
   <div class="brand"><div class="mark">T</div><div><strong>TESLA KOSOVO</strong><small>PERSONAL MEDIA PORTAL</small></div></div>
-  <div class="top-actions"><button class="btn" id="favView" type="button">★ Favoris</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
+  <div class="top-actions"><button class="btn" id="compactBtn" type="button" aria-pressed="false">▤ Vue compacte</button><button class="btn" id="favView" type="button">★ Favoris</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
 </header>
 <main>
   <section class="hero">
@@ -170,7 +196,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
 
   <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
     <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
-    <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div></div>
+    <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
   </section>
   <section class="quick-panel" id="quickPanel" aria-label="Favoris Tesla">
     <div class="quick-head"><strong>★ Favoris Tesla</strong><span>Accès rapide · grandes zones tactiles</span></div>
@@ -197,7 +223,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.15 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.16 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -364,6 +390,20 @@ document.getElementById("addForm").addEventListener("submit",e=>{
 function tick(){const d=new Date();document.getElementById("time").textContent=d.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});document.getElementById("date").textContent=d.toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"})}
 tick();setInterval(tick,30000);render();
 
+const compactButton=document.getElementById("compactBtn");
+function setCompactMode(enabled){
+ document.body.classList.toggle("compact-mode",enabled);
+ compactButton.setAttribute("aria-pressed",String(enabled));
+ compactButton.textContent=enabled?"▣ Vue complète":"▤ Vue compacte";
+ try{localStorage.setItem("tu_compact",enabled?"1":"0")}catch(e){}
+}
+let compactSaved=false;try{compactSaved=localStorage.getItem("tu_compact")==="1"}catch(e){}
+setCompactMode(compactSaved);
+compactButton.addEventListener("click",()=>setCompactMode(!document.body.classList.contains("compact-mode")));
+document.getElementById("weatherRefresh").addEventListener("click",()=>{
+ const b=document.getElementById("weatherRefresh");b.classList.add("busy");loadGenevaWeather().finally(()=>b.classList.remove("busy"));
+});
+
 function weatherLabel(code){
  if(code===0)return ["☀️","Ensoleillé"];
  if([1,2].includes(code))return ["🌤️","Peu nuageux"];
@@ -385,6 +425,7 @@ async function loadGenevaWeather(){
   document.getElementById("weatherSummary").textContent=info[1]+" · ressenti "+Math.round(c.apparent_temperature)+"°";
   document.getElementById("weatherRange").textContent="Max "+Math.round(d.temperature_2m_max[0])+"° · Min "+Math.round(d.temperature_2m_min[0])+"°";
   document.getElementById("weatherWind").textContent="Vent "+Math.round(c.wind_speed_10m)+" km/h";
+  document.getElementById("weatherUpdated").textContent="Actualisé à "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
  }catch(e){document.getElementById("weatherSummary").textContent="Données momentanément indisponibles";}
 }
 loadGenevaWeather();setInterval(loadGenevaWeather,30*60*1000);
