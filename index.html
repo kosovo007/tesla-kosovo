@@ -120,6 +120,16 @@ body.compact-mode .news-panel{margin-bottom:10px;padding:8px 10px}
 body.compact-mode .news-item{min-height:32px;padding:6px 9px}
 @media(max-width:600px){.news-panel{padding:10px}.news-head small{font-size:9px}.news-item{max-width:275px;font-size:11px}}
 
+
+.sport-subnav{display:flex;gap:8px;overflow-x:auto;padding:0 0 13px;margin-top:-3px;scrollbar-width:none}
+.sport-subnav::-webkit-scrollbar{display:none}
+.sport-filter{flex:0 0 auto;min-height:38px;padding:8px 14px;border:1px solid #34475c;border-radius:999px;background:linear-gradient(180deg,#1b2735,#121c28);color:#bdc9d7;font-size:12px;font-weight:650;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.sport-filter:hover{border-color:#7189a3}
+.sport-filter.active{color:#fff;border-color:#e84b56;background:linear-gradient(135deg,#b91e2a,#e82127);box-shadow:0 5px 16px #e8212730}
+.sport-filter:focus-visible{outline:2px solid #79c8ff;outline-offset:3px}
+body.compact-mode .sport-subnav{padding-bottom:8px}
+body.compact-mode .sport-filter{min-height:32px;padding:6px 11px}
+
 /* TESLA KOSOVO — interface refresh */
 :root{
  --bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#e82127;--red2:#ff555d;
@@ -254,6 +264,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
       <a class="quick-link" href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">₿</span><span>BTC / USD</span></a>
     </div>
   </section>
+  <div class="sport-subnav" id="sportSubnav" hidden aria-label="Rubriques football">
+    <button class="sport-filter active" type="button" data-sport-filter="all" aria-pressed="true">Tout</button>
+    <button class="sport-filter" type="button" data-sport-filter="breaking" aria-pressed="false">⚡ Breaking</button>
+    <button class="sport-filter" type="button" data-sport-filter="mercato" aria-pressed="false">🔄 Mercato</button>
+    <button class="sport-filter" type="button" data-sport-filter="stats" aria-pressed="false">📊 Statistiques</button>
+    <button class="sport-filter" type="button" data-sport-filter="journalists" aria-pressed="false">📰 Journalistes</button>
+  </div>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite">
     <a class="tile" href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">🇨🇭</div></div><strong>RTS Play</strong><small>Télévision et replay suisses</small><span class="tag">Suisse</span></a>
@@ -269,7 +286,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.21 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.22 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -365,14 +382,27 @@ function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));loc
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:null}catch(e){return null}}
 function allLinks(){return [...defaults,...custom]}
+let activeSportFilter="all";
+const sportGroups={
+ breaking:["instant-foot","actu-foot","footballogue"],
+ mercato:["fabrizio-romano","david-ornstein","ben-jacobs","matteo-moretto","di-marzio","santi-aouna","fabrice-hawkins"],
+ stats:["opta-jean","opta-joe","opta-jose","opta-analyst","opta-paolo","opta-franz","opta-arabi"],
+ journalists:["david-ornstein","santi-aouna","di-marzio","fabrice-hawkins","ben-jacobs","matteo-moretto"]
+};
+function updateSportSubnav(){
+ const nav=document.getElementById("sportSubnav");nav.hidden=active!=="sport";
+ nav.querySelectorAll(".sport-filter").forEach(b=>{const on=b.dataset.sportFilter===activeSportFilter;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
+}
+document.querySelectorAll(".sport-filter").forEach(b=>b.addEventListener("click",()=>{activeSportFilter=b.dataset.sportFilter;render()}));
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const featured=["rts","arte","youtube-music","pleyr-iptv","radio","waze","tv-btc","tv-sp500"];
- const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
+ const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
  document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
  document.getElementById("newsPanel").hidden=!(active==="home"||active==="finance");
  document.getElementById("weatherPanel").hidden=active!=="home";
  document.getElementById("quickPanel").hidden=active!=="home";
+ updateSportSubnav();
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
  const grid=document.getElementById("grid");
