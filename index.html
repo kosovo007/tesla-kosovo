@@ -113,7 +113,8 @@ function render(){
  if(!list.length){grid.innerHTML='<div class="empty">Aucun raccourci trouvé.<br>Essayez une autre recherche ou ajoutez votre propre lien.</div>';return}
  list.forEach(x=>{
   const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";
-  if(x.id==="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();openIptv()})}\n  if(x.id.startsWith("iptv-")&&x.id!=="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();document.getElementById("iptvUrl").value=x.url;openIptv();document.getElementById("loadIptv").click()})}
+  if(x.id==="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();openIptv()})}
+  if(x.id.startsWith("iptv-")&&x.id!=="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();document.getElementById("iptvUrl").value=x.url;openIptv();document.getElementById("loadIptv").click()})}
   const top=document.createElement("div");top.className="tile-top";
   const ico=document.createElement("div");ico.className="ico";ico.textContent=x.icon||"↗";
   const star=document.createElement("button");star.type="button";star.className="star"+(favorites.includes(x.id)?" on":"");star.textContent="★";star.setAttribute("aria-label","Ajouter aux favoris");
@@ -146,7 +147,8 @@ document.getElementById("loadIptv").addEventListener("click",async()=>{
   if(!response.ok)throw new Error("Réponse HTTP "+response.status);
   const body=await response.text();
   if(!body.includes("#EXTM3U"))throw new Error("Le contenu reçu ne semble pas être une playlist M3U.");
-  const lines=body.split(/\r?\n/);let current="Chaîne";
+  const lines=body.split(/\r?
+/);let current="Chaîne";
   const channels=[];
   for(const line of lines){
    if(line.startsWith("#EXTINF")){const comma=line.lastIndexOf(",");current=comma>=0?line.slice(comma+1).trim():"Chaîne";continue}
