@@ -47,8 +47,8 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   </nav>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite"></section>
-  <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV accepte les playlists HTTPS M3U compatibles si le fournisseur autorise les requêtes du navigateur. Les identifiants ne sont pas conservés. Les émulateurs nécessitent vos propres jeux et, pour la PS1, un BIOS extrait de votre console.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.6.1 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.7 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -75,25 +75,25 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
 <script>
 const defaults = [
  {id:"rts",name:"RTS Play",desc:"Télévision et replay suisses",url:"https://www.rts.ch/play/tv",cat:"tv",icon:"🇨🇭",tag:"Suisse"},
- {id:"playsuisse",name:"Play Suisse",desc:"Films, séries et documentaires",url:"https://playsuisse.ch",cat:"films",icon:"▶",tag:"Suisse"},
  {id:"francetv",name:"France.tv",desc:"Chaînes et programmes en replay",url:"https://www.france.tv/",cat:"tv",icon:"🇫🇷",tag:"Replay"},
  {id:"arte",name:"ARTE",desc:"Culture, cinéma et documentaires",url:"https://www.arte.tv/",cat:"films",icon:"A",tag:"Gratuit"},
  {id:"pluto",name:"Pluto TV",desc:"Chaînes en direct et à la demande",url:"https://pluto.tv/",cat:"tv",icon:"P",tag:"Selon pays"},
  {id:"youtube",name:"YouTube",desc:"Vidéos et créateurs",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo"},
  {id:"waze",name:"Waze",desc:"Navigation et trafic en temps réel",url:"https://www.waze.com/live-map/",cat:"tools",icon:"➤",tag:"Navigation"},
- {id:"tv5",name:"TV5MONDEplus",desc:"Films, séries et programmes",url:"https://www.tv5mondeplus.com/",cat:"films",icon:"5",tag:"Francophone"},
  {id:"radio",name:"Radio Garden",desc:"Radios du monde entier",url:"https://radio.garden/",cat:"audio",icon:"◉",tag:"Radio"},
  {id:"franceinfo",name:"franceinfo",desc:"Radio d'information en continu",url:"https://www.radiofrance.fr/franceinfo/direct",cat:"audio",icon:"i",tag:"Direct"},
  {id:"franceinter",name:"France Inter",desc:"Actualité, débats, culture et musique",url:"https://www.radiofrance.fr/franceinter/direct",cat:"audio",icon:"F",tag:"Direct"},
  {id:"nostalgie",name:"Nostalgie",desc:"Les plus grands tubes et la radio en direct",url:"https://www.nostalgie.fr/radio",cat:"audio",icon:"♫",tag:"Direct"},
  {id:"rfi",name:"RFI",desc:"Radio et actualité internationale",url:"https://www.rfi.fr/",cat:"audio",icon:"R",tag:"Radio"},
- {id:"plex",name:"Plex",desc:"Votre bibliothèque multimédia",url:"https://www.plex.tv/",cat:"films",icon:"▣",tag:"Compte requis"},
- {id:"jellyfin",name:"Jellyfin",desc:"Votre serveur multimédia personnel",url:"https://jellyfin.org/",cat:"films",icon:"J",tag:"Open source"},
  {id:"iptv-private-player",name:"Mon lecteur IPTV privé",desc:"Charger votre playlist M3U personnelle",url:"#iptv-player",cat:"iptv",icon:"▣",tag:"Privé – session"},
- {id:"snes-emulator",name:"Super Nintendo (SNES)",desc:"Émulateur dans le navigateur – apportez vos jeux",url:"https://joeheyming.github.io/emulator/snes/",cat:"games",icon:"🎮",tag:"ROM personnelles"},
- {id:"ps1-emulator",name:"PlayStation 1",desc:"Émulateur web – BIOS et jeux personnels requis",url:"https://codingchar.github.io/RS1Emulator/",cat:"games",icon:"🎮",tag:"PS1 · BIOS requis"},
- {id:"cm0102-browser",name:"Championship Manager 01/02",desc:"Version jouable dans le navigateur (bêta)",url:"https://cm0102reborn.com/",cat:"games",icon:"⚽",tag:"PC · navigateur"},
- {id:"cm0102-pc",name:"CM 01/02 – version ordinateur",desc:"Édition PC communautaire pour Windows, Mac et Linux",url:"https://maxevans60.github.io/cm0102-bosman-edition/",cat:"games",icon:"💻",tag:"PC · téléchargement"},
+ {id:"iptv-legal-fr",name:"TV gratuite légale – français",desc:"Flux gratuits publiés par leurs ayants droit, français",url:"https://biskyt.github.io/legalFreeIPTVplaylist/languages/fra.m3u",cat:"iptv",icon:"🇫🇷",tag:"Sélection légale"},
+ {id:"iptv-legal-live",name:"TV gratuite légale – direct",desc:"Chaînes live gratuites et autorisées par leurs diffuseurs",url:"https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u",cat:"iptv",icon:"📺",tag:"Sélection légale"},
+ {id:"iptv-org-ch",name:"Chaînes publiques – Suisse",desc:"Playlist communautaire des chaînes disponibles en Suisse",url:"https://iptv-org.github.io/iptv/countries/ch.m3u",cat:"iptv",icon:"🇨🇭",tag:"Communautaire"},
+ {id:"iptv-org-fr",name:"Chaînes publiques – France",desc:"Playlist communautaire des chaînes disponibles en France",url:"https://iptv-org.github.io/iptv/countries/fr.m3u",cat:"iptv",icon:"🇫🇷",tag:"Communautaire"},
+
+ {id:"retro-arcade",name:"Arcade rétro – jeux web",desc:"Sélection de jeux navigateur et émulation sans BIOS fourni",url:"https://loadmy.games/catalogue/",cat:"games",icon:"🕹",tag:"Jouable en ligne"},
+ {id:"html5-games",name:"Jeux HTML5 indépendants",desc:"Jeux jouables directement dans le navigateur",url:"https://itch.io/games/html5",cat:"games",icon:"🎮",tag:"Sans installation"},
+ {id:"cm0102-browser",name:"Championship Manager 01/02",desc:"Jeu complet dans le navigateur, sans compte ni téléchargement",url:"https://cm0102reborn.com/play-cm-01-02-online/",cat:"games",icon:"⚽",tag:"Jouable en ligne"},
  {id:"crypto-trone-channel",name:"Crypto Le Trône",desc:"Toutes les vidéos de la chaîne YouTube",url:"https://www.youtube.com/@CryptoLeTrone/videos",cat:"podcast",icon:"₿",tag:"YouTube"},
  {id:"quran-alafasy-full",name:"Coran complet – Mishary Alafasy",desc:"Playlist YouTube du Coran complet",url:"https://www.youtube.com/playlist?list=PLoqNzfHlA__knCeUoKUHjQfZpUL6mj64w",cat:"islam",icon:"☾",tag:"114 sourates"},
 ];
@@ -114,7 +114,7 @@ function render(){
  if(!list.length){grid.innerHTML='<div class="empty">Aucun raccourci trouvé.<br>Essayez une autre recherche ou ajoutez votre propre lien.</div>';return}
  list.forEach(x=>{
   const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";
-  if(x.id==="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();openIptv()})}
+  if(x.id==="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();openIptv()})}\n  if(x.id.startsWith("iptv-")&&x.id!=="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();document.getElementById("iptvUrl").value=x.url;openIptv();document.getElementById("loadIptv").click()})}
   const top=document.createElement("div");top.className="tile-top";
   const ico=document.createElement("div");ico.className="ico";ico.textContent=x.icon||"↗";
   const star=document.createElement("button");star.type="button";star.className="star"+(favorites.includes(x.id)?" on":"");star.textContent="★";star.setAttribute("aria-label","Ajouter aux favoris");
