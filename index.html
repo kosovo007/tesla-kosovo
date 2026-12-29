@@ -48,7 +48,7 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.7 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.7.1 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -75,7 +75,6 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
 <script>
 const defaults = [
  {id:"rts",name:"RTS Play",desc:"Télévision et replay suisses",url:"https://www.rts.ch/play/tv",cat:"tv",icon:"🇨🇭",tag:"Suisse"},
- {id:"francetv",name:"France.tv",desc:"Chaînes et programmes en replay",url:"https://www.france.tv/",cat:"tv",icon:"🇫🇷",tag:"Replay"},
  {id:"arte",name:"ARTE",desc:"Culture, cinéma et documentaires",url:"https://www.arte.tv/",cat:"films",icon:"A",tag:"Gratuit"},
  {id:"pluto",name:"Pluto TV",desc:"Chaînes en direct et à la demande",url:"https://pluto.tv/",cat:"tv",icon:"P",tag:"Selon pays"},
  {id:"youtube",name:"YouTube",desc:"Vidéos et créateurs",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo"},
@@ -106,7 +105,7 @@ function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.hr
 function allLinks(){return [...defaults,...custom]}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const featured=["rts","playsuisse","youtube","iptv-private-player","radio","waze","crypto-trone-channel","quran-alafasy-full","cm0102-browser"];
+ const featured=["rts","arte","youtube","iptv-private-player","radio","waze","cm0102-browser"];
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
