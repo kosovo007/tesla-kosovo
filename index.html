@@ -26,6 +26,10 @@ main{width:min(1180px,100%);margin:auto;padding:22px clamp(14px,3vw,36px) 48px}
 .market-link{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);background:#202020;border:1px solid #303030;border-radius:10px;padding:10px;min-width:0}
 .market-link strong{font-size:13px}.market-link small{font-size:10px;color:var(--muted)}
 .market-widget{min-height:46px;overflow:hidden;border-radius:8px}
+.weather-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-6px 0 18px;padding:13px 15px;background:linear-gradient(135deg,#202020,#121212);border:1px solid var(--line);border-radius:14px}
+.weather-main{display:flex;align-items:center;gap:12px;min-width:0}.weather-icon{font-size:30px;line-height:1}.weather-temp{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}.weather-place{font-size:12px;color:var(--muted)}.weather-detail{font-size:11px;color:var(--muted);margin-top:3px}.weather-right{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:480px){.weather-panel{padding:11px}.weather-temp{font-size:22px}.weather-icon{font-size:26px}.weather-right{font-size:10px}}
+
 @media(max-width:700px){.market-links{grid-template-columns:repeat(2,minmax(0,1fr))}.market-panel{padding:10px}}
 .section-head h2{font-size:19px;margin:0}.section-head span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
@@ -72,6 +76,11 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
       <a class="market-link" href="https://www.tradingview.com/symbols/USDCHF/" target="_blank" rel="noopener noreferrer"><strong>USD / CHF</strong><small>Dollar – franc</small></a>
     </div>
   </section>
+
+  <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
+    <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
+    <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div></div>
+  </section>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite">
     <a class="tile" href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">🇨🇭</div></div><strong>RTS Play</strong><small>Télévision et replay suisses</small><span class="tag">Suisse</span></a>
@@ -81,12 +90,13 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
     <a class="tile" href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">500</div></div><strong>S&P 500</strong><small>Indice américain</small><span class="tag">Finance</span></a>
     <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">▶</div></div><strong>YouTube</strong><small>Vidéos et créateurs</small><span class="tag">Vidéo</span></a>
     <a class="tile" href="https://radio.garden/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">◉</div></div><strong>Radio Garden</strong><small>Radios du monde entier</small><span class="tag">Radio</span></a>
+    <a class="tile" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">📍</div></div><strong>Google Maps</strong><small>Cartes et itinéraires</small><span class="tag">Navigation</span></a>
     <a class="tile" href="https://www.waze.com/live-map/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">➤</div></div><strong>Waze</strong><small>Navigation et trafic en temps réel</small><span class="tag">Navigation</span></a>
     <a class="tile" href="https://cm0102reborn.com/play-cm-01-02-online/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">⚽</div></div><strong>Championship Manager 01/02</strong><small>Jeu de management football</small><span class="tag">En ligne</span></a>
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.10 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.11 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -117,6 +127,7 @@ const defaults = [
  {id:"pluto",name:"Pluto TV",desc:"Chaînes en direct et à la demande",url:"https://pluto.tv/",cat:"tv",icon:"P",tag:"Selon pays"},
  {id:"youtube",name:"YouTube",desc:"Vidéos et créateurs",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo"},
  {id:"waze",name:"Waze",desc:"Navigation et trafic en temps réel",url:"https://www.waze.com/live-map/",cat:"tools",icon:"➤",tag:"Navigation"},
+ {id:"google-maps",name:"Google Maps",desc:"Cartes, itinéraires et lieux à proximité",url:"https://maps.google.com/",cat:"tools",icon:"📍",tag:"Navigation"},
  {id:"radio",name:"Radio Garden",desc:"Radios du monde entier",url:"https://radio.garden/",cat:"audio",icon:"◉",tag:"Radio"},
  {id:"youtube-music",name:"YouTube Music",desc:"Musique et playlists – privilégier l’audio pendant le trajet",url:"https://music.youtube.com/",cat:"audio",icon:"♫",tag:"Musique · audio"},
  {id:"franceinfo",name:"franceinfo",desc:"Radio d'information en continu",url:"https://www.radiofrance.fr/franceinfo/direct",cat:"audio",icon:"i",tag:"Direct"},
@@ -167,6 +178,7 @@ function render(){
  const featured=["rts","arte","youtube-music","pleyr-iptv","radio","waze","tv-btc","tv-sp500"];
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
+ document.getElementById("weatherPanel").hidden=active!=="home";
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
  const grid=document.getElementById("grid");
@@ -249,6 +261,32 @@ document.getElementById("addForm").addEventListener("submit",e=>{
 });
 function tick(){const d=new Date();document.getElementById("time").textContent=d.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});document.getElementById("date").textContent=d.toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"})}
 tick();setInterval(tick,30000);render();
+
+function weatherLabel(code){
+ if(code===0)return ["☀️","Ensoleillé"];
+ if([1,2].includes(code))return ["🌤️","Peu nuageux"];
+ if(code===3)return ["☁️","Couvert"];
+ if([45,48].includes(code))return ["🌫️","Brouillard"];
+ if([51,53,55,56,57].includes(code))return ["🌦️","Bruine"];
+ if([61,63,65,66,67,80,81,82].includes(code))return ["🌧️","Pluie"];
+ if([71,73,75,77,85,86].includes(code))return ["❄️","Neige"];
+ if([95,96,99].includes(code))return ["⛈️","Orage"];
+ return ["🌡️","Conditions actuelles"];
+}
+async function loadGenevaWeather(){
+ try{
+  const url="https://api.open-meteo.com/v1/forecast?latitude=46.2044&longitude=6.1432&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FZurich";
+  const response=await fetch(url);if(!response.ok)throw new Error("Météo indisponible");
+  const data=await response.json(),c=data.current,d=data.daily,info=weatherLabel(c.weather_code);
+  document.getElementById("weatherIcon").textContent=info[0];
+  document.getElementById("weatherTemp").textContent=Math.round(c.temperature_2m)+"°C";
+  document.getElementById("weatherSummary").textContent=info[1]+" · ressenti "+Math.round(c.apparent_temperature)+"°";
+  document.getElementById("weatherRange").textContent="Max "+Math.round(d.temperature_2m_max[0])+"° · Min "+Math.round(d.temperature_2m_min[0])+"°";
+  document.getElementById("weatherWind").textContent="Vent "+Math.round(c.wind_speed_10m)+" km/h";
+ }catch(e){document.getElementById("weatherSummary").textContent="Données momentanément indisponibles";}
+}
+loadGenevaWeather();setInterval(loadGenevaWeather,30*60*1000);
+
 </script>
 </body>
 </html>
