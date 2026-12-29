@@ -106,7 +106,8 @@ function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.hr
 function allLinks(){return [...defaults,...custom]}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const featured=["rts","playsuisse","youtube","iptv-private-player","radio","waze","crypto-trone-channel","quran-alafasy-full","cm0102-browser"];\n const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
+ const featured=["rts","playsuisse","youtube","iptv-private-player","radio","waze","crypto-trone-channel","quran-alafasy-full","cm0102-browser"];
+ const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
  const grid=document.getElementById("grid");grid.innerHTML="";
