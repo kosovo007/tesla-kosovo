@@ -240,6 +240,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
       <button class="news-filter" type="button" data-news="economy" aria-pressed="false">Économie</button>
       <button class="news-filter" type="button" data-news="crypto" aria-pressed="false">Crypto</button>
       <button class="news-filter" type="button" data-news="tech" aria-pressed="false">Technologie</button>
+      <button class="news-filter" type="button" data-news="sport" aria-pressed="false">Sport</button>
     </div>
     <div class="news-window"><div class="news-track" id="newsTrack">
       <a class="news-item" href="https://www.rts.ch/info/" target="_blank" rel="noopener noreferrer"><b>RTS</b> Actualité suisse</a>
@@ -286,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.22 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.23 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -507,7 +508,8 @@ const newsTopics={
  world:{label:"Monde",query:'(international OR monde OR world OR diplomatie OR géopolitique OR conflit)'},
  economy:{label:"Économie",query:'(économie OR économie mondiale OR marchés financiers OR bourse OR inflation OR banques OR entreprises)'},
  crypto:{label:"Crypto",query:'(bitcoin OR cryptomonnaies OR crypto OR ethereum OR blockchain)'},
- tech:{label:"Technologie",query:'(technologie OR intelligence artificielle OR numérique OR cybersécurité OR innovation OR science)'}
+ tech:{label:"Technologie",query:'(technologie OR intelligence artificielle OR numérique OR cybersécurité OR innovation OR science)'},
+ sport:{label:"Sport",query:'(football OR soccer OR Ligue 1 OR Premier League OR Champions League OR mercato OR transferts OR résultats football OR équipe nationale)'}
 };
 let activeNewsTopic="all";
 async function loadNewsBrief(){
