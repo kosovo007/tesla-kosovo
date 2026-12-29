@@ -43,7 +43,7 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
   <nav class="tabs" id="tabs" aria-label="Catégories">
-    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance</button><button class="tab" data-cat="favorites">Favoris</button>
+    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="podcast">Podcasts</button><button class="tab" data-cat="islam">Islam</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance & actualité</button><button class="tab" data-cat="favorites">Favoris</button>
   </nav>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite">
@@ -59,7 +59,7 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.8.1 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.9 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -111,23 +111,24 @@ const defaults = [
  {id:"quran-alafasy-full",name:"Coran complet – Mishary Alafasy",desc:"Playlist YouTube du Coran complet",url:"https://www.youtube.com/playlist?list=PLoqNzfHlA__knCeUoKUHjQfZpUL6mj64w",cat:"islam",icon:"☾",tag:"114 sourates"},
 
  {id:"tv-btc",name:"Bitcoin – BTC/USD",desc:"Cours et graphique TradingView",url:"https://www.tradingview.com/symbols/BTCUSD/",cat:"finance",icon:"₿",tag:"Crypto · BTC"},
- {id:"tv-eth",name:"Ethereum – ETH/USD",desc:"Cours et graphique TradingView",url:"https://www.tradingview.com/symbols/ETHUSD/",cat:"finance",icon:"Ξ",tag:"Crypto · ETH"},
- {id:"tv-sp500",name:"S&P 500",desc:"Indice américain de référence",url:"https://www.tradingview.com/symbols/SPX/",cat:"finance",icon:"500",tag:"Indice US"},
+  {id:"tv-sp500",name:"S&P 500",desc:"Indice américain de référence",url:"https://www.tradingview.com/symbols/SPX/",cat:"finance",icon:"500",tag:"Indice US"},
  {id:"tv-nasdaq",name:"NASDAQ Composite",desc:"Indice des valeurs technologiques",url:"https://www.tradingview.com/symbols/NASDAQ-IXIC/",cat:"finance",icon:"N",tag:"Indice US"},
  {id:"tv-dxy",name:"Dollar Index – DXY",desc:"Force du dollar américain face à un panier de devises",url:"https://www.tradingview.com/symbols/TVC-DXY/",cat:"finance",icon:"$",tag:"Dollar US"},
  {id:"tv-usdchf",name:"USD / CHF",desc:"Taux de change dollar – franc suisse",url:"https://www.tradingview.com/symbols/USDCHF/",cat:"finance",icon:"CHF",tag:"Forex"},
- {id:"tv-eurusd",name:"EUR / USD",desc:"Taux de change euro – dollar",url:"https://www.tradingview.com/symbols/EURUSD/",cat:"finance",icon:"€",tag:"Forex"},
- {id:"tv-gold",name:"Or – XAU/USD",desc:"Cours de l'or en dollars",url:"https://www.tradingview.com/symbols/XAUUSD/",cat:"finance",icon:"Au",tag:"Matières premières"},
- {id:"tv-oil",name:"Pétrole WTI",desc:"Cours du pétrole américain",url:"https://www.tradingview.com/symbols/NYMEX-CL1!/",cat:"finance",icon:"OIL",tag:"Matières premières"},
- {id:"x-reuters",name:"Reuters",desc:"Actualité internationale et marchés",url:"https://x.com/Reuters",cat:"finance",icon:"R",tag:"X · information"},
+  {id:"tv-gold",name:"Or – XAU/USD",desc:"Cours de l'or en dollars",url:"https://www.tradingview.com/symbols/XAUUSD/",cat:"finance",icon:"Au",tag:"Matières premières"},
+  {id:"x-reuters",name:"Reuters",desc:"Actualité internationale et marchés",url:"https://x.com/Reuters",cat:"finance",icon:"R",tag:"X · information"},
  {id:"x-bloomberg",name:"Bloomberg Markets",desc:"Actualité et analyse des marchés",url:"https://x.com/markets",cat:"finance",icon:"B",tag:"X · marchés"},
  {id:"x-cnbc",name:"CNBC",desc:"Actualité économique et financière",url:"https://x.com/CNBC",cat:"finance",icon:"C",tag:"X · marchés"},
+ {id:"x-bbcbreaking",name:"BBC Breaking News",desc:"Alertes d'actualité internationale",url:"https://x.com/BBCBreaking",cat:"finance",icon:"BBC",tag:"X · breaking"},
+ {id:"x-bbcworld",name:"BBC News World",desc:"Actualité internationale et contexte",url:"https://x.com/BBCWorld",cat:"finance",icon:"BBC",tag:"X · monde"},
+ {id:"x-ap",name:"Associated Press",desc:"Agence de presse internationale",url:"https://x.com/AP",cat:"finance",icon:"AP",tag:"X · agence"},
+ {id:"x-nytimes",name:"The New York Times",desc:"Actualité et enquêtes internationales",url:"https://x.com/nytimes",cat:"finance",icon:"NYT",tag:"X · presse"},
+ {id:"x-afp",name:"AFP",desc:"Dépêches et actualité mondiale",url:"https://x.com/AFP",cat:"finance",icon:"AFP",tag:"X · agence"},
+ {id:"x-ft",name:"Financial Times",desc:"Économie, entreprises et marchés",url:"https://x.com/FT",cat:"finance",icon:"FT",tag:"X · économie"},
  {id:"x-nasdaq",name:"Nasdaq",desc:"Actualités et informations de marché",url:"https://x.com/Nasdaq",cat:"finance",icon:"N",tag:"X · bourse"},
  {id:"x-coindesk",name:"CoinDesk",desc:"Actualité crypto et actifs numériques",url:"https://x.com/CoinDesk",cat:"finance",icon:"₿",tag:"X · crypto"},
- {id:"x-coinbureau",name:"Coin Bureau",desc:"Analyses et pédagogie crypto",url:"https://x.com/coinbureau",cat:"finance",icon:"₿",tag:"X · analyse"},
- {id:"x-saylor",name:"Michael Saylor",desc:"Bitcoin et stratégie de trésorerie – opinion très orientée BTC",url:"https://x.com/saylor",cat:"finance",icon:"₿",tag:"X · opinion"},
-];
-const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",finance:"Finance & marchés",favorites:"Mes favoris"};
+  ];
+const labels={home:"Vos essentiels",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",podcast:"Podcasts – Crypto Le Trône",islam:"Islam – Coran",games:"Jeux rétro & classiques",finance:"Finance & actualité",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
