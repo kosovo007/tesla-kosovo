@@ -287,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.24 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.25 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -316,14 +316,15 @@ const defaults = [
  {id:"rts",name:"RTS Play",desc:"Télévision et replay suisses",url:"https://www.rts.ch/play/tv",cat:"tv",icon:"🇨🇭",tag:"Suisse"},
  {id:"arte",name:"ARTE",desc:"Culture, cinéma et documentaires",url:"https://www.arte.tv/",cat:"films",icon:"A",tag:"Gratuit"},
  {id:"pluto",name:"Pluto TV",desc:"Chaînes en direct et à la demande",url:"https://pluto.tv/",cat:"tv",icon:"P",tag:"Selon pays"},
- {id:"youtube",name:"YouTube",desc:"Vidéos et créateurs",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo"},
+ {id:"youtube",name:"YouTube – version Tesla",desc:"Accès YouTube via une interface adaptée au navigateur Tesla",url:"https://teslaplay.net/youtube-on-tesla/",cat:"films",icon:"▶",tag:"Vidéo · TeslaPlay"},
+ {id:"youtube-official",name:"YouTube officiel",desc:"Site officiel – peut demander une vérification Google",url:"https://www.youtube.com/",cat:"films",icon:"▶",tag:"Vidéo · officiel"},
  {id:"pause-2048",name:"2048",desc:"Puzzle de chiffres rapide",url:"https://play2048.co/",cat:"pause",icon:"🔢",tag:"Pause · logique"},
  {id:"pause-snake",name:"Snake",desc:"Le jeu classique du serpent",url:"https://playsnake.org/",cat:"pause",icon:"🐍",tag:"Pause · arcade"},
  {id:"pause-mines",name:"Démineur",desc:"Jeu de logique et de concentration",url:"https://minesweeper.online/",cat:"pause",icon:"💣",tag:"Pause · réflexion"},
  {id:"pause-chess",name:"Échecs",desc:"Jouer contre l’ordinateur, sans compte",url:"https://lichess.org/",cat:"pause",icon:"♟️",tag:"Pause · stratégie"},
  {id:"pause-sudoku",name:"Sudoku",desc:"Grilles de logique à résoudre",url:"https://sudoku.com/",cat:"pause",icon:"数",tag:"Pause · logique"},
  {id:"pause-quiz",name:"Sporcle",desc:"Quiz de culture générale et sport",url:"https://www.sporcle.com/",cat:"pause",icon:"🧠",tag:"Pause · quiz"},
- {id:"waze",name:"Waze",desc:"Navigation et trafic en temps réel",url:"https://www.waze.com/live-map/",cat:"tools",icon:"➤",tag:"Navigation"},
+ {id:"waze",name:"Waze – carte TeslaPlay",desc:"Carte Waze adaptée au navigateur Tesla",url:"https://teslaplay.net/fr/waze-on-tesla/",cat:"tools",icon:"➤",tag:"Navigation · Waze"},
  {id:"google-maps",name:"Google Maps",desc:"Cartes, itinéraires et lieux à proximité",url:"https://maps.google.com/",cat:"tools",icon:"📍",tag:"Navigation"},
  {id:"radio",name:"Radio Garden",desc:"Radios du monde entier",url:"https://radio.garden/",cat:"audio",icon:"◉",tag:"Radio"},
  {id:"youtube-music",name:"YouTube Music",desc:"Musique et playlists – privilégier l’audio pendant le trajet",url:"https://music.youtube.com/",cat:"audio",icon:"♫",tag:"Musique · audio"},
