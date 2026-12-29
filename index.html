@@ -42,19 +42,19 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
   <nav class="tabs" id="tabs" aria-label="Catégories">
-    <button class="tab active" data-cat="all">Tout</button><button class="tab" data-cat="tv">TV & replay</button><button class="tab" data-cat="films">Films & streaming</button><button class="tab" data-cat="iptv">IPTV personnelle</button><button class="tab" data-cat="audio">Radio & audio</button><button class="tab" data-cat="tools">Navigation & outils</button><button class="tab" data-cat="favorites">Favoris</button>
+    <button class="tab active" data-cat="all">Tout</button><button class="tab" data-cat="tv">TV & replay</button><button class="tab" data-cat="films">Films & streaming</button><button class="tab" data-cat="iptv">IPTV personnelle</button><button class="tab" data-cat="audio">Radio & audio</button><button class="tab" data-cat="tools">Navigation & outils</button><button class="tab" data-cat="podcast">Podcast</button><button class="tab" data-cat="islam">ISLAM</button><button class="tab" data-cat="favorites">Favoris</button>
   </nav>
   <div class="section-head"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite"></section>
-  <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte, un abonnement ou être indisponibles selon le pays et le navigateur Tesla. Ce portail ne fournit aucun flux TV/IPTV : ajoutez uniquement des sources auxquelles vous avez légalement accès.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.2 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <div class="notice"><strong>À utiliser à l'arrêt.</strong> La lecture vidéo et les jeux sont réservés au véhicule stationné. Les services externes peuvent nécessiter un compte, un abonnement ou être indisponibles selon le pays et le navigateur Tesla. Ce portail ne fournit aucun flux TV/IPTV : ajoutez uniquement des sources auxquelles vous avez légalement accès. Les sections Podcast et ISLAM ouvrent les contenus YouTube des chaînes et playlists indiquées.</div>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.3 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 <dialog id="addDialog">
   <div class="modal-head"><h3>Ajouter un raccourci</h3><button class="btn" id="closeDialog" type="button" aria-label="Fermer">✕</button></div>
   <form id="addForm">
     <div class="field"><label for="linkName">Nom du service</label><input id="linkName" maxlength="40" required placeholder="Ex. Ma plateforme TV"></div>
     <div class="field"><label for="linkUrl">Adresse web (https://)</label><input id="linkUrl" type="url" required placeholder="https://exemple.com"></div>
-    <div class="field"><label for="linkCat">Catégorie</label><select id="linkCat"><option value="tv">TV & replay</option><option value="films">Films & streaming</option><option value="iptv">IPTV personnelle</option><option value="audio">Radio & audio</option></select></div>
+    <div class="field"><label for="linkCat">Catégorie</label><select id="linkCat"><option value="tv">TV & replay</option><option value="films">Films & streaming</option><option value="iptv">IPTV personnelle</option><option value="audio">Radio & audio</option><option value="podcast">Podcast</option><option value="islam">ISLAM</option></select></div>
     <p class="hint">Le raccourci est enregistré localement dans ce navigateur. N'ajoutez pas de liens vers des flux ou contenus sans autorisation.</p>
     <div class="modal-actions"><button class="btn" id="cancelDialog" type="button">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div>
   </form>
@@ -74,8 +74,13 @@ const defaults = [
  {id:"rfi",name:"RFI",desc:"Radio et actualité internationale",url:"https://www.rfi.fr/",cat:"audio",icon:"R",tag:"Radio"},
  {id:"plex",name:"Plex",desc:"Votre bibliothèque multimédia",url:"https://www.plex.tv/",cat:"films",icon:"▣",tag:"Compte requis"},
  {id:"jellyfin",name:"Jellyfin",desc:"Votre serveur multimédia personnel",url:"https://jellyfin.org/",cat:"films",icon:"J",tag:"Open source"},
+ {id:"crypto-trone-channel",name:"Crypto Le Trône",desc:"Toutes les vidéos de la chaîne YouTube",url:"https://www.youtube.com/@CryptoLeTrone/videos",cat:"podcast",icon:"₿",tag:"YouTube"},
+ {id:"crypto-trone-playlists",name:"Podcasts & playlists",desc:"Playlists et séries de Crypto Le Trône",url:"https://www.youtube.com/@CryptoLeTrone/playlists",cat:"podcast",icon:"🎙",tag:"YouTube"},
+ {id:"crypto-trone-live",name:"Lives & replays",desc:"Directs et rediffusions de la chaîne",url:"https://www.youtube.com/@CryptoLeTrone/streams",cat:"podcast",icon:"▶",tag:"YouTube"},
+ {id:"quran-alafasy-full",name:"Coran complet – Mishary Alafasy",desc:"Playlist YouTube du Coran complet",url:"https://www.youtube.com/playlist?list=PLoqNzfHlA__knCeUoKUHjQfZpUL6mj64w",cat:"islam",icon:"☾",tag:"114 sourates"},
+ {id:"quran-alafasy-search",name:"Récitations du Coran",desc:"Vidéos de Mishary Rashid Alafasy sur YouTube",url:"https://www.youtube.com/results?search_query=Mishary+Rashid+Alafasy+Quran",cat:"islam",icon:"۞",tag:"YouTube"},
 ];
-const labels={all:"À découvrir",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio & audio",tools:"Navigation & outils",favorites:"Mes favoris"};
+const labels={all:"À découvrir",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio & audio",tools:"Navigation & outils",podcast:"Podcast – Crypto Le Trône",islam:"ISLAM – Coran",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="all";
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
