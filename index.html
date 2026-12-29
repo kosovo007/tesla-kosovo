@@ -145,7 +145,7 @@ document.getElementById("loadIptv").addEventListener("click",async()=>{
   if(!response.ok)throw new Error("Réponse HTTP "+response.status);
   const body=await response.text();
   if(!body.includes("#EXTM3U"))throw new Error("Le contenu reçu ne semble pas être une playlist M3U.");
-  const lines=body.split(/\\r?\\n/);let current="Chaîne";
+  const lines=body.split(/\r?\n/);let current="Chaîne";
   const channels=[];
   for(const line of lines){
    if(line.startsWith("#EXTINF")){const comma=line.lastIndexOf(",");current=comma>=0?line.slice(comma+1).trim():"Chaîne";continue}
