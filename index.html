@@ -96,6 +96,25 @@ body.compact-mode .tile strong{font-size:14px;margin-top:8px}
 body.compact-mode .tile small{font-size:11px}
 @media(max-width:600px){#compactBtn{font-size:0;padding:9px 11px}#compactBtn:before{content:"▤"}}
 
+
+.news-panel{margin:-7px 0 18px;padding:12px 14px;background:linear-gradient(145deg,rgba(20,31,44,.97),rgba(12,18,27,.97));border:1px solid #2d4055;border-radius:14px;box-shadow:0 10px 28px #0003;overflow:hidden}
+.news-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.news-head>div{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.news-head strong{font-size:13px;letter-spacing:.35px;white-space:nowrap}
+.news-head small,.news-foot{font-size:10px;color:#9eafc2}
+.news-live-dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#61d6a2;box-shadow:0 0 10px #61d6a277}
+.news-refresh{width:30px;height:30px;flex:0 0 auto;border:1px solid #40546a;border-radius:9px;background:#1b2a39;color:#b9ddff;font-size:19px;cursor:pointer}
+.news-refresh.busy{animation:weatherSpin .8s linear infinite;opacity:.6}
+.news-window{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#40546a transparent}
+.news-track{display:flex;align-items:center;gap:9px;width:max-content;min-width:100%;padding:2px 0 6px}
+.news-item{display:flex;align-items:center;gap:8px;max-width:360px;min-height:38px;padding:8px 12px;border:1px solid #34475c;border-radius:10px;background:linear-gradient(145deg,#202d3b,#17212d);color:#edf4fb;text-decoration:none;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news-item b{color:#8fcfff;font-size:10px;letter-spacing:.6px}
+.news-item:hover{border-color:#79c8ff;background:#20364b}
+.news-foot{margin-top:4px}
+body.compact-mode .news-panel{margin-bottom:10px;padding:8px 10px}
+body.compact-mode .news-item{min-height:32px;padding:6px 9px}
+@media(max-width:600px){.news-panel{padding:10px}.news-head small{font-size:9px}.news-item{max-width:275px;font-size:11px}}
+
 /* TESLA KOSOVO — interface refresh */
 :root{
  --bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#e82127;--red2:#ff555d;
@@ -194,6 +213,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     </div>
   </section>
 
+  <section class="news-panel" id="newsPanel" aria-label="Actualité en bref">
+    <div class="news-head">
+      <div><strong><span class="news-live-dot"></span> Actualité en bref</strong><small id="newsStatus">Chargement des derniers titres…</small></div>
+      <button class="news-refresh" id="newsRefresh" type="button" aria-label="Actualiser les actualités">↻</button>
+    </div>
+    <div class="news-window"><div class="news-track" id="newsTrack">
+      <a class="news-item" href="https://www.rts.ch/info/" target="_blank" rel="noopener noreferrer"><b>RTS</b> Actualité suisse</a>
+      <a class="news-item" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer"><b>BBC</b> Actualité internationale</a>
+      <a class="news-item" href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer"><b>Reuters</b> Monde et économie</a>
+      <a class="news-item" href="https://www.france24.com/fr/" target="_blank" rel="noopener noreferrer"><b>France 24</b> Actualité mondiale</a>
+    </div></div>
+    <div class="news-foot">Titres issus de sources externes · ouverture sur le site du média</div>
+  </section>
+
   <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
     <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
     <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
@@ -223,7 +256,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.16 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.17 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -305,6 +338,7 @@ function render(){
  const featured=["rts","arte","youtube-music","pleyr-iptv","radio","waze","tv-btc","tv-sp500"];
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q)));
  document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
+ document.getElementById("newsPanel").hidden=!(active==="home"||active==="finance");
  document.getElementById("weatherPanel").hidden=active!=="home";
  document.getElementById("quickPanel").hidden=active!=="home";
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
@@ -403,6 +437,37 @@ compactButton.addEventListener("click",()=>setCompactMode(!document.body.classLi
 document.getElementById("weatherRefresh").addEventListener("click",()=>{
  const b=document.getElementById("weatherRefresh");b.classList.add("busy");loadGenevaWeather().finally(()=>b.classList.remove("busy"));
 });
+
+
+async function loadNewsBrief(){
+ const button=document.getElementById("newsRefresh"),track=document.getElementById("newsTrack"),status=document.getElementById("newsStatus");
+ button.classList.add("busy");status.textContent="Recherche des derniers titres…";
+ try{
+  const query='(Switzerland OR Suisse OR world OR monde OR economy OR économie OR markets OR marchés) sourcelang:french';
+  const url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(query)+"&mode=ArtList&format=json&maxrecords=12&sort=DateDesc";
+  const response=await fetch(url,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Flux temporairement indisponible");
+  const data=await response.json(),articles=(data.articles||[]).filter(a=>a.title&&a.url).slice(0,12);
+  if(!articles.length)throw new Error("Aucun titre disponible");
+  track.replaceChildren();
+  articles.forEach(article=>{
+   let link;try{link=new URL(article.url);if(link.protocol!=="https:")return}catch(e){return}
+   const a=document.createElement("a");a.className="news-item";a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";
+   const source=document.createElement("b");source.textContent=(article.domain||"MÉDIA").replace(/^www\./,"").slice(0,22).toUpperCase();
+   const title=document.createElement("span");title.textContent=article.title;
+   a.append(source,title);track.append(a);
+  });
+  if(!track.children.length)throw new Error("Titres non disponibles");
+  status.textContent="Titres récents · "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
+ }catch(error){
+  track.replaceChildren();
+  const sources=[["RTS","https://www.rts.ch/info/","Suisse"],["BBC","https://www.bbc.com/news","International"],["Reuters","https://www.reuters.com/","Monde & économie"],["France 24","https://www.france24.com/fr/","Actualité mondiale"]];
+  sources.forEach(([name,url,label])=>{const a=document.createElement("a");a.className="news-item";a.href=url;a.target="_blank";a.rel="noopener noreferrer";const b=document.createElement("b");b.textContent=name.toUpperCase();const span=document.createElement("span");span.textContent=label;a.append(b,span);track.append(a)});
+  status.textContent="Flux automatique indisponible · médias à consulter";
+ }finally{button.classList.remove("busy")}
+}
+document.getElementById("newsRefresh").addEventListener("click",loadNewsBrief);
+loadNewsBrief();setInterval(loadNewsBrief,15*60*1000);
 
 function weatherLabel(code){
  if(code===0)return ["☀️","Ensoleillé"];
