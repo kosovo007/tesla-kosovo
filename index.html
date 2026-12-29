@@ -69,6 +69,71 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:132px;padding:13px}.hero{align-items:start}.clock{font-size:11px}.clock strong{font-size:18px}.top{padding:11px 13px}.top-actions .btn{padding:9px 10px;font-size:12px}.brand small{font-size:8px}}
 @media(min-width:1100px){main{padding-top:30px}.tile{min-height:155px;padding:20px}}
+
+/* TESLA KOSOVO — interface refresh */
+:root{
+ --bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#e82127;--red2:#ff555d;
+ --text:#f4f7fb;--muted:#a7b2c0;--line:#293545;--green:#52d6a0;
+ --ice:#79c8ff;--violet:#b59aff
+}
+body{
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(232,33,39,.16),transparent 34%),
+ radial-gradient(ellipse at 88% 8%,rgba(72,151,218,.12),transparent 30%),
+ linear-gradient(180deg,#0b1018 0%,#080b10 58%,#07090d 100%);
+}
+.top{background:rgba(8,11,16,.88);border-bottom-color:#293545;box-shadow:0 8px 30px #0005}
+.mark{box-shadow:0 0 0 5px #e8212718,0 8px 24px #e8212740}
+.btn,.tab,.searchbar input{border-color:#2b394a;background:linear-gradient(180deg,#1a2430,#121a24)}
+.btn.primary,.tab.active{background:linear-gradient(135deg,#f02b32,#b91420);border-color:#ff4c55;box-shadow:0 5px 18px #e8212730}
+.searchbar input{box-shadow:inset 0 1px 2px #0008}
+.searchbar input:focus{border-color:var(--ice);box-shadow:0 0 0 3px #79c8ff20}
+.tab{transition:background .16s,border-color .16s,transform .16s}
+.tab:not(.active):hover{border-color:#62758c;background:#202d3b}
+.market-panel,.weather-panel,.quick-panel{
+ background:linear-gradient(145deg,rgba(22,32,45,.96),rgba(13,19,28,.96));
+ border-color:#2c3b4e;box-shadow:0 12px 32px #0003,inset 0 1px #ffffff08
+}
+.market-panel{position:relative;overflow:hidden}
+.market-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e82127,#79c8ff);opacity:.9}
+.market-top strong{font-size:14px;letter-spacing:.5px}
+.market-top span{color:#9eafc2}
+.market-links{gap:10px}
+.market-link{background:linear-gradient(145deg,#202c3a,#151e29);border-color:#334459;border-radius:12px;padding:12px;min-height:66px}
+.market-link strong{font-size:13px}
+.market-link small{color:#aab8c8}
+.market-sp{border-color:#287b5d;background:linear-gradient(145deg,#14382d,#17252b)}
+.market-nas{border-color:#315f91;background:linear-gradient(145deg,#172f4d,#182331)}
+.market-sp .mini-symbol{background:#1b654a;color:#8df0c3}
+.market-nas .mini-symbol{background:#214f7d;color:#a5d5ff}
+.weather-panel{border-radius:16px}
+.weather-icon{filter:drop-shadow(0 4px 10px #79c8ff40)}
+.weather-temp{letter-spacing:-1px}
+.quick-panel{border-color:#56313b;background:linear-gradient(135deg,rgba(49,24,32,.92),rgba(14,20,29,.97))}
+.quick-link{background:linear-gradient(155deg,#202c39,#141d28);border-color:#35465a;border-radius:15px;min-height:100px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.quick-link:hover{transform:translateY(-2px);border-color:#e65b65;box-shadow:0 8px 20px #0005}
+.quick-ico{background:linear-gradient(145deg,#45242c,#252c3b);color:#ff858d;box-shadow:inset 0 1px #ffffff14}
+.grid{gap:14px}
+.tile{background:linear-gradient(150deg,#1b2633,#101720);border-color:#2c3b4d;border-radius:17px;box-shadow:0 8px 22px #0002;transition:transform .16s,border-color .16s,box-shadow .16s}
+.tile:after{background:radial-gradient(circle,#e8212720,transparent 70%)}
+.tile:hover{border-color:#6b8199;box-shadow:0 12px 26px #0005;transform:translateY(-2px)}
+.ico{background:linear-gradient(145deg,#38242b,#202d3c);color:#ff8990;box-shadow:inset 0 1px #ffffff12}
+.star.on{color:#ffd166;text-shadow:0 0 12px #ffd16655}
+.tile .tag{color:#ff9ca2}
+.notice{background:linear-gradient(145deg,#201a20,#121923);border-color:#47303a}
+footer{color:#8290a0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+@media(max-width:600px){
+ main{padding-top:16px}
+ .hero{margin-top:8px;margin-bottom:17px}
+ .market-links{gap:8px}
+ .market-link{min-height:62px;padding:10px}
+ .tile{min-height:136px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -132,7 +197,7 @@ dialog{width:min(520px,calc(100% - 28px));border:1px solid #444;border-radius:18
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.14 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.15 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
