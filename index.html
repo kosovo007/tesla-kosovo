@@ -42,9 +42,9 @@ main{width:min(1180px,100%);margin:auto;padding:22px clamp(14px,3vw,36px) 48px}
 @media(max-width:700px){.market-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.market-overview-item{padding:8px;gap:7px}.market-symbol{width:30px;height:30px}}
 
-.weather-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-6px 0 18px;padding:13px 15px;background:linear-gradient(135deg,#202020,#121212);border:1px solid var(--line);border-radius:14px}
+.weather-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:-6px 0 18px;padding:13px 15px;background:linear-gradient(135deg,#202020,#121212);border:1px solid var(--line);border-radius:14px}.weather-forecast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;padding-top:10px;border-top:1px solid var(--line)}.weather-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 3px;border-radius:10px;background:#ffffff08}.weather-day-name{font-size:11px;color:var(--muted);text-transform:capitalize}.weather-day-icon{font-size:21px;line-height:1.3}.weather-day-temps{font-size:12px;font-weight:700;white-space:nowrap}.weather-day-temps span{color:var(--muted);font-weight:500}.weather-day-desc{font-size:9px;color:var(--muted);text-align:center}
 .weather-main{display:flex;align-items:center;gap:12px;min-width:0}.weather-icon{font-size:30px;line-height:1}.weather-temp{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}.weather-place{font-size:12px;color:var(--muted)}.weather-detail{font-size:11px;color:var(--muted);margin-top:3px}.weather-right{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
-@media(max-width:480px){.weather-panel{padding:11px}.weather-temp{font-size:22px}.weather-icon{font-size:26px}.weather-right{font-size:10px}}
+@media(max-width:480px){.weather-panel{padding:11px}.weather-temp{font-size:22px}.weather-icon{font-size:26px}.weather-right{font-size:10px}.weather-forecast{gap:4px}.weather-day-name{font-size:10px}.weather-day-icon{font-size:18px}.weather-day-temps{font-size:11px}.weather-day-desc{font-size:8px}}
 
 @media(max-width:700px){.market-links{grid-template-columns:repeat(2,minmax(0,1fr))}.market-panel{padding:10px}}
 
@@ -255,6 +255,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
   <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
     <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
     <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
+    <div class="weather-forecast" id="weatherForecast" aria-label="Prévisions météo sur cinq jours"></div>
   </section>
   <section class="quick-panel" id="quickPanel" aria-label="Favoris Tesla">
     <div class="quick-head"><strong>★ Favoris Tesla</strong><span>Accès rapide · grandes zones tactiles</span></div>
@@ -568,7 +569,7 @@ function weatherLabel(code){
 }
 async function loadGenevaWeather(){
  try{
-  const url="https://api.open-meteo.com/v1/forecast?latitude=46.2044&longitude=6.1432&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FZurich";
+  const url="https://api.open-meteo.com/v1/forecast?latitude=46.2044&longitude=6.1432&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=Europe%2FZurich";
   const response=await fetch(url);if(!response.ok)throw new Error("Météo indisponible");
   const data=await response.json(),c=data.current,d=data.daily,info=weatherLabel(c.weather_code);
   document.getElementById("weatherIcon").textContent=info[0];
@@ -576,6 +577,7 @@ async function loadGenevaWeather(){
   document.getElementById("weatherSummary").textContent=info[1]+" · ressenti "+Math.round(c.apparent_temperature)+"°";
   document.getElementById("weatherRange").textContent="Max "+Math.round(d.temperature_2m_max[0])+"° · Min "+Math.round(d.temperature_2m_min[0])+"°";
   document.getElementById("weatherWind").textContent="Vent "+Math.round(c.wind_speed_10m)+" km/h";
+  document.getElementById("weatherForecast").innerHTML=d.time.map((day,i)=>{const date=new Date(day+"T12:00:00");const label=date.toLocaleDateString("fr-CH",{weekday:"short"}).replace(".","");const forecast=weatherLabel(d.weather_code[i]);return '<div class="weather-day"><span class="weather-day-name">'+label+'</span><span class="weather-day-icon">'+forecast[0]+'</span><span class="weather-day-temps">'+Math.round(d.temperature_2m_max[i])+'° <span>/ '+Math.round(d.temperature_2m_min[i])+'°</span></span><span class="weather-day-desc">'+forecast[1]+'</span></div>'}).join("");
   document.getElementById("weatherUpdated").textContent="Actualisé à "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
  }catch(e){document.getElementById("weatherSummary").textContent="Données momentanément indisponibles";}
 }
