@@ -111,10 +111,8 @@ body.compact-mode .tile small{font-size:11px}
 .news-filter{flex:0 0 auto;min-height:30px;padding:6px 11px;border:1px solid #34475c;border-radius:999px;background:#17212d;color:#b8c5d4;font-size:10px;cursor:pointer}
 .news-filter.active{background:#243f56;border-color:#79c8ff;color:#e6f5ff;font-weight:700}
 .news-filter:focus-visible{outline:2px solid #79c8ff;outline-offset:2px}
-.news-window{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#40546a transparent}
-.news-track{display:flex;align-items:center;gap:9px;width:max-content;min-width:100%;padding:2px 0 6px;animation:newsTicker 48s linear infinite;will-change:transform}.news-window:hover .news-track,.news-window:focus-within .news-track{animation-play-state:paused}@keyframes newsTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.news-item{display:flex;align-items:center;gap:8px;max-width:360px;min-height:38px;padding:8px 12px;border:1px solid #34475c;border-radius:10px;background:linear-gradient(145deg,#202d3b,#17212d);color:#edf4fb;text-decoration:none;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.news-item b{color:#8fcfff;font-size:10px;letter-spacing:.6px}
+.news-window{overflow:hidden;position:relative;min-height:44px;border:1px solid #334459;border-radius:10px;background:linear-gradient(180deg,#1a2430,#111a24);display:flex;align-items:center}.news-track{display:flex;align-items:center;gap:0;width:max-content;min-width:100%;padding:0;animation:newsTicker 48s linear infinite;will-change:transform}.news-window:hover .news-track,.news-window:focus-within .news-track{animation-play-state:paused}@keyframes newsTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.news-item{display:flex;align-items:center;gap:9px;max-width:440px;min-height:42px;padding:8px 18px;border:0;border-right:1px solid #34475c;border-radius:0;background:transparent;color:#edf4fb;text-decoration:none;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.news-item:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#79c8ff;box-shadow:0 0 8px #79c8ff66}.news-item b{color:#8fcfff;font-size:10px;letter-spacing:.7px}
 .news-item:hover{border-color:#79c8ff;background:#20364b}
 .news-foot{margin-top:4px}
 body.compact-mode .news-panel{margin-bottom:10px;padding:8px 10px}
@@ -296,7 +294,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 2.3 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 2.4 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
