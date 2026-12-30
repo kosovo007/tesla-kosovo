@@ -252,8 +252,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <div class="news-foot">Titres issus de sources externes · ouverture sur le site du média</div>
   </section>
 
-  <section class="weather-panel" id="weatherPanel" aria-label="Météo Genève">
-    <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Genève, Suisse · <span id="weatherSummary">Météo locale</span></div></div></div>
+  <section class="weather-panel" id="weatherPanel" aria-label="Météo locale">
+    <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Position locale · <span id="weatherSummary">Recherche de votre position…</span></div></div></div>
     <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
     <div class="weather-forecast" id="weatherForecast" aria-label="Prévisions météo sur cinq jours"></div>
   </section>
@@ -510,7 +510,7 @@ let compactSaved=false;try{compactSaved=localStorage.getItem("tu_compact")==="1"
 setCompactMode(compactSaved);
 compactButton.addEventListener("click",()=>setCompactMode(!document.body.classList.contains("compact-mode")));
 document.getElementById("weatherRefresh").addEventListener("click",()=>{
- const b=document.getElementById("weatherRefresh");b.classList.add("busy");loadGenevaWeather().finally(()=>b.classList.remove("busy"));
+ const b=document.getElementById("weatherRefresh");b.classList.add("busy");loadLocalWeather().finally(()=>b.classList.remove("busy"));
 });
 
 
@@ -567,10 +567,26 @@ function weatherLabel(code){
  if([95,96,99].includes(code))return ["⛈️","Orage"];
  return ["🌡️","Conditions actuelles"];
 }
-async function loadGenevaWeather(){
+let localWeatherCoords=null;
+function getWeatherPosition(){
+ return new Promise((resolve,reject)=>{
+  if(!navigator.geolocation){reject(new Error("Géolocalisation non disponible dans ce navigateur"));return}
+  navigator.geolocation.getCurrentPosition(
+   position=>resolve({latitude:position.coords.latitude,longitude:position.coords.longitude}),
+   error=>reject(new Error(error.code===1?"Autorisez la géolocalisation pour afficher la météo locale":"Position impossible à déterminer")),
+   {enableHighAccuracy:false,timeout:12000,maximumAge:15*60*1000}
+  );
+ });
+}
+async function loadLocalWeather(){
  try{
-  const url="https://api.open-meteo.com/v1/forecast?latitude=46.2044&longitude=6.1432&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=Europe%2FZurich";
-  const response=await fetch(url);if(!response.ok)throw new Error("Météo indisponible");
+  localWeatherCoords=await getWeatherPosition();
+  const params=new URLSearchParams({
+   latitude:String(localWeatherCoords.latitude),longitude:String(localWeatherCoords.longitude),
+   current:"temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
+   daily:"weather_code,temperature_2m_max,temperature_2m_min",forecast_days:"5",timezone:"auto"
+  });
+  const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString());if(!response.ok)throw new Error("Météo indisponible");
   const data=await response.json(),c=data.current,d=data.daily,info=weatherLabel(c.weather_code);
   document.getElementById("weatherIcon").textContent=info[0];
   document.getElementById("weatherTemp").textContent=Math.round(c.temperature_2m)+"°C";
@@ -578,10 +594,15 @@ async function loadGenevaWeather(){
   document.getElementById("weatherRange").textContent="Max "+Math.round(d.temperature_2m_max[0])+"° · Min "+Math.round(d.temperature_2m_min[0])+"°";
   document.getElementById("weatherWind").textContent="Vent "+Math.round(c.wind_speed_10m)+" km/h";
   document.getElementById("weatherForecast").innerHTML=d.time.map((day,i)=>{const date=new Date(day+"T12:00:00");const label=date.toLocaleDateString("fr-CH",{weekday:"short"}).replace(".","");const forecast=weatherLabel(d.weather_code[i]);return '<div class="weather-day"><span class="weather-day-name">'+label+'</span><span class="weather-day-icon">'+forecast[0]+'</span><span class="weather-day-temps">'+Math.round(d.temperature_2m_max[i])+'° <span>/ '+Math.round(d.temperature_2m_min[i])+'°</span></span><span class="weather-day-desc">'+forecast[1]+'</span></div>'}).join("");
+  document.querySelector(".weather-place").firstChild.textContent="Votre position · ";
   document.getElementById("weatherUpdated").textContent="Actualisé à "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
- }catch(e){document.getElementById("weatherSummary").textContent="Données momentanément indisponibles";}
+ }catch(e){
+  document.getElementById("weatherSummary").textContent=e.message||"Données momentanément indisponibles";
+  document.getElementById("weatherUpdated").textContent="Géolocalisation requise";
+  document.getElementById("weatherForecast").innerHTML="";
+ }
 }
-loadGenevaWeather();setInterval(loadGenevaWeather,30*60*1000);
+loadLocalWeather();setInterval(loadLocalWeather,30*60*1000);
 
 </script>
 </body>
