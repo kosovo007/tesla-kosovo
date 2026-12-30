@@ -191,6 +191,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
  .market-link{min-height:62px;padding:10px}
  .tile{min-height:136px}
 }
+/* Tesla-first layout: less scrolling, clearer touch targets */
+.hero{margin:8px 0 15px}.hero h1{font-size:clamp(24px,3.2vw,35px)}.hero p{font-size:13px}
+.searchbar{margin:12px 0}.tabs{gap:7px;padding-bottom:10px}.tab{padding:10px 14px;min-height:46px}
+.grid{gap:10px}.tile{min-height:124px;padding:14px;border-radius:14px}.tile strong{font-size:15px}.tile small{font-size:11px}
+.quick-head span{display:none}.quick-link{min-height:82px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.hero h1{font-size:25px}.hero p{font-size:12px}.tile{min-height:118px;padding:12px}.tile strong{font-size:14px}.tile small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
@@ -289,7 +296,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
   <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 1.28 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 2.0 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -409,7 +416,7 @@ function updateSportSubnav(){
 document.querySelectorAll(".sport-filter").forEach(b=>b.addEventListener("click",()=>{activeSportFilter=b.dataset.sportFilter;render()}));
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
- const featured=["rts","arte","youtube-music","pleyr-iptv","radio","waze","tv-btc","tv-sp500"];
+ const featured=["rts","arte","youtube","pleyr-iptv","tv-btc","tv-sp500"];
  const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
  document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
  document.getElementById("newsPanel").hidden=!(active==="home"||active==="finance");
