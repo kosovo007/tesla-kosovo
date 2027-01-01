@@ -259,12 +259,15 @@ body{background:radial-gradient(ellipse at 50% -20%,#10253b 0,#0b111a 38%,#080b1
 .searchbar input,.field input,.field select{min-height:60px;font-size:18px}
 .tile strong,.quick-link,.market-link strong{font-size:18px}.tile small,.market-link small{font-size:15px}
 body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}body.light-mode .audio-dock select{background:#f5f8fb;color:#111923;border-color:#cbd5df}
+
+.resume-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}.resume-row strong{font-size:18px}.resume-row span{flex:1;min-width:120px;color:var(--muted);font-size:15px}.resume-row .btn{min-height:48px;font-size:16px}.resume-row .btn:disabled{opacity:.45}
+#fullscreenBtn{min-height:60px;font-size:18px}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><div class="mark">E</div><div><strong>ESCALE</strong><small>PORTAIL POUR NAVIGATEUR EMBARQUÉ</small></div></div>
-  <div class="top-actions"><button class="btn" id="themeBtn" type="button" aria-pressed="false">Thème clair</button><button class="btn mode-btn" id="driveModeBtn" type="button" aria-pressed="false">Mode stationné</button><button class="btn" id="compactBtn" type="button" aria-pressed="false">Vue compacte</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
+  <div class="top-actions"><button class="btn" id="themeBtn" type="button" aria-pressed="false">Thème clair</button><button class="btn" id="fullscreenBtn" type="button">Plein écran</button><button class="btn mode-btn" id="driveModeBtn" type="button" aria-pressed="false">Mode stationné</button><button class="btn" id="compactBtn" type="button" aria-pressed="false">Vue compacte</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
 </header>
 <main>
   <section class="hero">
@@ -275,7 +278,7 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
   <nav class="tabs" id="tabs" aria-label="Navigation principale">
     <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="audio">Audio</button><button class="tab" data-cat="media">Vidéo</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Infos</button>
   </nav>
-  <section class="quick-panel" id="quickPanel" aria-label="Favoris rapides">
+  <section class="quick-panel" id="quickPanel" aria-label="Favoris rapides"><div class="resume-row"><strong>Reprendre</strong><span id="resumeLabel">Aucune activité récente</span><button class="btn" id="resumeBtn" type="button" disabled>Reprendre</button></div>
     <div class="quick-head"><strong>★ Favoris rapides</strong><span>Accès direct</span></div>
     <div class="quick-grid" id="quickFavorites"></div>
   </section>
@@ -334,7 +337,7 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
   <div class="section-head" id="sectionHead"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="notice"><strong>Sécurité :</strong> en mode Conduite, vidéo et jeux sont masqués et la lecture vidéo est arrêtée. Ne manipulez pas le portail en roulant et ne contournez aucun verrouillage du véhicule.</div>
-  <footer>ESCALE · Portail indépendant pour navigateur embarqué<br>Les liens ouvrent les sites officiels dans le navigateur. Version 3.2 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>ESCALE · Portail indépendant pour navigateur embarqué<br>Les liens ouvrent les sites officiels dans le navigateur. Version 3.3 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 <div class="audio-dock" id="audioDock" aria-label="Raccourci radio"><strong>Audio</strong><select id="radioChoice" aria-label="Choisir une radio"><option value="https://rmc.bfmtv.com/en-direct/">RMC – direct officiel</option><option value="https://www.radiofrance.fr/franceinfo/direct">franceinfo</option><option value="https://www.radiofrance.fr/franceinter/direct">France Inter</option><option value="https://www.nostalgie.fr/radio">Nostalgie</option><option value="https://www.rfi.fr/">RFI</option><option value="https://radio.garden/">Radio Garden</option></select><button class="btn primary" id="openRadio" type="button">Ouvrir le direct</button></div>
 
@@ -447,7 +450,11 @@ function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));loc
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:null}catch(e){return null}}
 function allLinks(){return [...defaults,...custom]}
-function renderQuickFavorites(){const grid=document.getElementById("quickFavorites");if(!grid)return;grid.replaceChildren();const items=allLinks().filter(x=>favorites.includes(x.id)&&(!driveMode||["audio","tools"].includes(categoryGroup(x.cat))));items.forEach(x=>{const a=document.createElement("a");a.className="quick-link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";if(x.id==="iptv-private-player")a.addEventListener("click",e=>{e.preventDefault();openIptv()});const ico=document.createElement("span");ico.className="quick-ico";ico.textContent=x.icon||"★";const label=document.createElement("span");label.textContent=x.name;a.append(ico,label);grid.append(a)});if(!items.length)grid.textContent="Ajoutez des favoris avec ★ dans les rubriques."}
+let resumeState=null;
+function saveResume(item){if(!item)return;resumeState={id:item.id,name:item.name,url:item.url,cat:item.cat,at:Date.now()};try{localStorage.setItem("escale_resume",JSON.stringify(resumeState))}catch(e){}renderResume()}
+function renderResume(){const label=document.getElementById("resumeLabel"),button=document.getElementById("resumeBtn");if(!label||!button)return;label.textContent=resumeState?resumeState.name+" · "+new Date(resumeState.at).toLocaleString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"Aucune activité récente";button.disabled=!resumeState}
+try{const saved=JSON.parse(localStorage.getItem("escale_resume")||"null");if(saved&&typeof saved.url==="string"&&saved.url.startsWith("https://"))resumeState=saved}catch(e){}
+function renderQuickFavorites(){const grid=document.getElementById("quickFavorites");if(!grid)return;grid.replaceChildren();const items=allLinks().filter(x=>favorites.includes(x.id)&&(!driveMode||["audio","tools"].includes(categoryGroup(x.cat))));items.forEach(x=>{const a=document.createElement("a");a.className="quick-link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>saveResume(x));if(x.id==="iptv-private-player")a.addEventListener("click",e=>{e.preventDefault();openIptv()});const ico=document.createElement("span");ico.className="quick-ico";ico.textContent=x.icon||"★";const label=document.createElement("span");label.textContent=x.name;a.append(ico,label);grid.append(a)});if(!items.length)grid.textContent="Ajoutez des favoris avec ★ dans les rubriques."}
 let activeSportFilter="all";
 const sportGroups={
  breaking:["instant-foot","actu-foot","footballogue"],
@@ -539,6 +546,7 @@ document.getElementById("loadIptv").addEventListener("click",async()=>{
 });
 function renderIptvChannels(){const list=document.getElementById("iptvChannels");list.replaceChildren();const q=document.getElementById("iptvSearch").value.trim().toLowerCase(),sport=document.getElementById("iptvSportOnly").checked;const items=iptvChannelData.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!sport||/sport|bein|eurosport|football|soccer|racing|tennis|golf|rugby/i.test(c.name)));items.forEach(channel=>{const row=document.createElement("div");row.className="iptv-channel";const play=document.createElement("button");play.type="button";play.textContent=channel.name;play.addEventListener("click",()=>playIptv(channel.url,channel.name));const fav=document.createElement("button");fav.type="button";fav.textContent=iptvFavorites.has(channel.url)?"★":"☆";fav.setAttribute("aria-label","Favori "+channel.name);fav.addEventListener("click",()=>{iptvFavorites.has(channel.url)?iptvFavorites.delete(channel.url):iptvFavorites.add(channel.url);fav.textContent=iptvFavorites.has(channel.url)?"★":"☆"});row.append(play,fav);list.append(row)});if(!items.length){const p=document.createElement("p");p.textContent="Aucune chaîne ne correspond au filtre.";list.append(p)}}
 function playIptv(url,name){
+ saveResume({id:"iptv-private-player",name,url,cat:"media"});
  const video=document.getElementById("iptvVideo");video.style.display="block";
  if(iptvHls){iptvHls.destroy();iptvHls=null}
  if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=url;video.play().catch(()=>{});iptvMessage("Lecture : "+name);return}
@@ -574,7 +582,9 @@ let compactSaved=false;try{compactSaved=localStorage.getItem("tu_compact")==="1"
 setCompactMode(compactSaved);
 compactButton.addEventListener("click",()=>setCompactMode(!document.body.classList.contains("compact-mode")));
 document.getElementById("themeBtn").addEventListener("click",()=>{lightMode=!lightMode;document.body.classList.toggle("light-mode",lightMode);document.getElementById("themeBtn").textContent=lightMode?"Thème sombre":"Thème clair";document.getElementById("themeBtn").setAttribute("aria-pressed",String(lightMode));try{localStorage.setItem("tu_theme",lightMode?"light":"dark")}catch(e){}});
-document.getElementById("openRadio").addEventListener("click",()=>{window.open(document.getElementById("radioChoice").value,"_blank","noopener")});
+document.getElementById("openRadio").addEventListener("click",()=>{const url=document.getElementById("radioChoice").value;const station=allLinks().find(x=>x.url===url)||{id:"radio-"+url,name:document.getElementById("radioChoice").selectedOptions[0].textContent,url,cat:"audio"};saveResume(station);window.open(url,"_blank","noopener")});
+document.getElementById("resumeBtn").addEventListener("click",()=>{if(!resumeState)return;if(resumeState.id==="iptv-private-player"){openIptv();return}window.open(resumeState.url,"_blank","noopener")});
+const fullscreenBtn=document.getElementById("fullscreenBtn");function updateFullscreen(){fullscreenBtn.textContent=document.fullscreenElement?"Quitter plein écran":"Plein écran"}fullscreenBtn.addEventListener("click",async()=>{if(driveMode){alert("Le plein écran est disponible uniquement en mode Stationné.");return}try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){alert("Le navigateur embarqué ne permet pas le plein écran pour cette page.")}updateFullscreen()});document.addEventListener("fullscreenchange",updateFullscreen);
 const teamInput=document.getElementById("teamFavorites");try{teamInput.value=localStorage.getItem("escale_teams")||""}catch(e){}
 document.getElementById("saveTeams").addEventListener("click",()=>{try{localStorage.setItem("escale_teams",teamInput.value);loadMatches()}catch(e){document.getElementById("matchStatus").textContent="Impossible d’enregistrer les équipes sur cet appareil."}});
 async function loadMatches(){const box=document.getElementById("matchList"),status=document.getElementById("matchStatus");status.textContent="Recherche des rencontres du jour…";box.replaceChildren();const leagues=["eng.1","esp.1","ger.1","fra.1","ita.1","uefa.champions"];let events=[];try{const date=new Date().toISOString().slice(0,10).replaceAll("-","");const responses=await Promise.all(leagues.map(async league=>{const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/scoreboard?dates="+date);if(!r.ok)throw new Error("Calendrier indisponible");return r.json()}));responses.forEach(d=>events.push(...(d.events||[])));const teams=teamInput.value.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);if(teams.length)events=events.filter(e=>teams.some(t=>JSON.stringify(e.competitions?.[0]?.competitors||[]).toLowerCase().includes(t)));if(!events.length){status.textContent=teams.length?"Aucune rencontre trouvée pour ces équipes dans les compétitions suivies.":"Aucune rencontre trouvée aujourd’hui dans les compétitions suivies.";return}events.forEach(e=>{const p=document.createElement("p");const comp=e.competitions?.[0];const names=(comp?.competitors||[]).map(c=>c.team?.displayName||"Équipe").join(" – ");const time=e.date?new Date(e.date).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"Horaire à confirmer";p.textContent=names+" · "+time;box.append(p)});status.textContent=events.length+" rencontre(s) trouvée(s) · données ESPN non contractuelles."}catch(e){status.textContent="Calendrier momentanément indisponible. Consultez RTS Sport pour les rencontres du jour."}}
