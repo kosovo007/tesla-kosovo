@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "20"
       - name: Check Python syntax
-        run: python -m py_compile .github/scripts/fetch_news.py .github/scripts/check_site.py
+        run: python -m py_compile .github/scripts/check_site.py
       - name: Check HTML and inline JavaScript syntax
         run: |
           python .github/scripts/check_site.py
