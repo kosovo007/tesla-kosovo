@@ -129,7 +129,7 @@ body.compact-mode .news-item{min-height:32px;padding:6px 9px}
 body.compact-mode .sport-subnav{padding-bottom:8px}
 body.compact-mode .sport-filter{min-height:32px;padding:6px 11px}
 
-/* TESLA KOSOVO — interface refresh */
+/* Legacy visual layer retained pending consolidation into Escale tokens */
 :root{
  --bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#e82127;--red2:#ff555d;
  --text:#f4f7fb;--muted:#a7b2c0;--line:#293545;--green:#52d6a0;
@@ -245,6 +245,20 @@ body.light-mode .searchbar input,body.light-mode .field input,body.light-mode .f
 
 /* Unified monochrome icon treatment */
 .ico,.quick-ico{filter:grayscale(1);background:#172a3d;color:#d8e6f5}
+
+/* Escale final visual tokens: one electric-blue accent */
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#168bff;--red2:#62b4ff;--accent:#168bff;--ice:#168bff;--line:#303030}
+body{background:radial-gradient(ellipse at 50% -20%,#10253b 0,#0b111a 38%,#080b10 75%)}
+.mark{background:#168bff;box-shadow:0 0 22px #168bff44}
+.btn.primary,.tab.active{background:#168bff;border-color:#168bff;box-shadow:0 5px 18px #168bff30}
+.market-panel:before{background:#168bff}.quick-panel{border-color:#29415a;background:#111821}
+.quick-link:hover{border-color:#168bff}.quick-ico,.ico{background:#172a3d;color:#d8e6f5;filter:grayscale(1)}
+.tile:after{background:#168bff12}.tile:hover{border-color:#168bff}.tile .tag{color:#8fc9ff}
+.notice{background:#111821;border-color:#29415a}
+.btn,.tab,.news-filter,.sport-filter,.iptv-channel{min-height:60px;font-size:18px}
+.searchbar input,.field input,.field select{min-height:60px;font-size:18px}
+.tile strong,.quick-link,.market-link strong{font-size:18px}.tile small,.market-link small{font-size:15px}
+body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}body.light-mode .audio-dock select{background:#f5f8fb;color:#111923;border-color:#cbd5df}
 </style>
 </head>
 <body>
