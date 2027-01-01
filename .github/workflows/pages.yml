@@ -1,4 +1,4 @@
-name: Deploy TESLA KOSOVO to GitHub Pages
+name: Deploy Escale to GitHub Pages
 
 on:
   push:
