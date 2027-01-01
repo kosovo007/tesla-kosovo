@@ -441,7 +441,7 @@ const labels={home:"",media:"Vidéo",audio:"Audio",tools:"Navigation",finance:"I
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
 let driveMode=false;
 let lightMode=false;
-const categoryGroup=cat=>({tv:"media",films:"media",iptv:"media",games:"media",pause:"media",sport:"finance",finance:"finance",audio:"audio",tools:"tools",media:"media",video:"media",infos:"finance"}[cat]||"media");
+const categoryGroup=cat=>({tv:"media",films:"media",iptv:"media",games:"media",pause:"media",podcast:"audio",islam:"audio",sport:"finance",finance:"finance",audio:"audio",tools:"tools",media:"media",video:"media",infos:"finance"}[cat]||"media");
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
