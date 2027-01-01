@@ -1,11 +1,17 @@
 {
-  "updated_at": "2027-01-01T15:45:01.348138+00:00",
+  "updated_at": "2027-01-01T15:45:26.022460+00:00",
   "source": "RTS",
   "terms": "Flux RTS indiqué pour usage privé",
   "categories": {
     "Actu": [
       {
-        "title": "Dix-huit morts dont deux enfants dans des frappes israéliennes dans la bande de Gaza",
+        "title": "L'Ukraine et la Russie s'accusent mutuellement de violer la trêve du Nouvel An",
+        "url": "https://www.rts.ch/info/monde/2027/article/ukraine-et-russie-s-accusent-de-violer-la-treve-du-nouvel-an-29463979.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 15:39:27 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "Au moins 18 morts, dont deux enfants, dans des frappes israéliennes dans la bande de Gaza",
         "url": "https://www.rts.ch/info/monde/2027/article/gaza-18-morts-dont-2-enfants-dans-des-frappes-israeliennes-29463978.html?rts_source=rss_t",
         "published": "Fri, 01 Jan 2027 14:50:46 GMT",
         "source": "RTS"
@@ -23,15 +29,9 @@
         "source": "RTS"
       },
       {
-        "title": "Football - Johan Manzambi: \"J'espère que les années à venir seront encore meilleures\"",
-        "url": "https://www.rts.ch/sport/football/2027/article/johan-manzambi-j-espere-que-les-annees-a-venir-seront-meilleures-29463773.html?rts_source=rss_t",
-        "published": "Fri, 01 Jan 2027 13:47:09 GMT",
-        "source": "RTS"
-      },
-      {
-        "title": "Aux quatre coins du monde, des peuples luttent pour faire survivre leur langue",
-        "url": "https://www.rts.ch/info/societe/2027/article/langues-menacees-des-peuples-luttent-pour-leur-survie-29462532.html?rts_source=rss_t",
-        "published": "Fri, 01 Jan 2027 13:19:33 GMT",
+        "title": "Forts vents, neige fraîche et coupures de courant: la tempête Eric touche la Suisse",
+        "url": "https://www.rts.ch/info/suisse/2027/article/tempete-eric-des-rafales-a-138-km-h-et-de-la-neige-en-suisse-29463862.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 14:14:05 GMT",
         "source": "RTS"
       }
     ],
