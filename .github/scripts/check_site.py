@@ -32,7 +32,7 @@ assert "TESLA KOSOVO" not in html.upper(), "Old project name remains in index.ht
 assert '<title>Escale — Portail pour navigateur embarqué</title>' in html
 
 for required in (
-    'data-cat="home"', 'data-cat="audio"', 'data-cat="media"',
+    'data-cat="home"', 'data-cat="audio"', 'data-cat="media"', 'data-cat="games"',
     'data-cat="tools"', 'data-cat="finance"', 'id="driveModeBtn"',
     'id="audioDock"', 'id="matchPanel"', 'id="fullscreenBtn"',
     'id="resumeBtn"', 'id="newsPanel"',
@@ -52,6 +52,7 @@ assert "requestFullscreen()" in html, "Fullscreen action is missing"
 assert 'localStorage.setItem("escale_resume"' in html, "Resume persistence is missing"
 assert 'if(driveMode)' in html, "Fullscreen must be blocked in Drive mode"
 assert "Calendrier momentanément indisponible" in html, "Match API failure message is missing"
+assert 'pause:"games"' in html, "Legacy pause-category browser games must appear in the Games tab"
 
 Path("/tmp/escale-app.js").write_text(parser.inline_scripts[-1], encoding="utf-8")
 print(f"HTML and feature checks passed; {len(parser.ids)} ids; inline application script extracted.")
