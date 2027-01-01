@@ -300,23 +300,17 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
     </div>
   </section>
 
-  <section class="news-panel" id="newsPanel" aria-label="Actualité en bref">
-    <div class="news-head">
-      <div><strong><span class="news-live-dot"></span> Actualité en bref</strong><small id="newsStatus">Chargement des derniers titres…</small></div>
-      <button class="news-refresh" id="newsRefresh" type="button" aria-label="Actualiser les actualités">↻</button>
+  <section class="news-panel" id="newsPanel" aria-label="Sources d’actualités">
+    <div class="news-head"><div><strong>Actualités — liens directs</strong><small>Ouverture sur les sites des médias</small></div></div>
+    <div class="news-filters" aria-label="Rubriques d’actualités">
+      <a class="news-filter" href="https://www.rts.ch/info/" target="_blank" rel="noopener noreferrer">RTS · Actu</a>
+      <a class="news-filter" href="https://www.rts.ch/info/economie/" target="_blank" rel="noopener noreferrer">RTS · Économie</a>
+      <a class="news-filter" href="https://www.rts.ch/sport/" target="_blank" rel="noopener noreferrer">RTS · Sport</a>
+      <a class="news-filter" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">BBC</a>
+      <a class="news-filter" href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer">Reuters</a>
+      <a class="news-filter" href="https://www.france24.com/fr/" target="_blank" rel="noopener noreferrer">France 24</a>
     </div>
-    <div class="news-filters" id="newsFilters" aria-label="Filtrer les actualités">
-      <button class="news-filter active" type="button" data-news="Actu" aria-pressed="true">Actu</button>
-      <button class="news-filter" type="button" data-news="Éco" aria-pressed="false">Éco</button>
-      <button class="news-filter" type="button" data-news="Sport" aria-pressed="false">Sport</button>
-    </div>
-    <div class="news-window"><div class="news-track" id="newsTrack">
-      <a class="news-item" href="https://www.rts.ch/info/" target="_blank" rel="noopener noreferrer"><b>RTS</b> Actualité suisse</a>
-      <a class="news-item" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer"><b>BBC</b> Actualité internationale</a>
-      <a class="news-item" href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer"><b>Reuters</b> Monde et économie</a>
-      <a class="news-item" href="https://www.france24.com/fr/" target="_blank" rel="noopener noreferrer"><b>France 24</b> Actualité mondiale</a>
-    </div></div>
-    <div class="news-foot">Titres issus de sources externes · ouverture sur le site du média</div>
+    <div class="news-foot">Escale ne récupère, ne copie et ne republie aucun titre RSS.</div>
   </section>
 
 
@@ -594,40 +588,6 @@ document.getElementById("weatherRefresh").addEventListener("click",()=>{
  const b=document.getElementById("weatherRefresh");b.classList.add("busy");loadLocalWeather().finally(()=>b.classList.remove("busy"));
 });
 
-
-let activeNewsTopic="Actu";
-let newsRequest=0;
-function addNewsItem(track,item){
- const a=document.createElement("a");a.className="news-item";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
- const source=document.createElement("b");source.textContent=item.source||"RTS";
- const title=document.createElement("span");title.textContent=item.title;
- const time=document.createElement("small");time.textContent=item.published?new Date(item.published).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"";
- a.append(source,title,time);track.append(a);
-}
-async function loadNewsBrief(){
- const request=++newsRequest,button=document.getElementById("newsRefresh"),track=document.getElementById("newsTrack"),status=document.getElementById("newsStatus");
- button.classList.add("busy");status.textContent="Actualisation du flux RTS…";track.replaceChildren();
- document.querySelectorAll(".news-filter").forEach(b=>{const on=b.dataset.news===activeNewsTopic;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
- try{
-  const response=await fetch("./data/news.json?ts="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("Flux indisponible (HTTP "+response.status+")");
-  const data=await response.json(),items=data.categories?.[activeNewsTopic]||[];
-  if(request!==newsRequest)return;
-  if(!items.length)throw new Error("Aucun titre disponible dans la rubrique "+activeNewsTopic+". Le flux RSS sera actualisé par GitHub Actions.");
-  items.slice(0,5).forEach(item=>addNewsItem(track,item));
-  status.textContent=activeNewsTopic+" · "+Math.min(5,items.length)+" titre(s) · "+(data.updated_at?new Date(data.updated_at).toLocaleString("fr-CH"):"date indisponible");
-  const originals=[...track.children];if(originals.length>1)originals.forEach(n=>track.append(n.cloneNode(true)));
-  track.style.animationDuration=Math.max(32,originals.reduce((n,x)=>n+x.getBoundingClientRect().width+9,0)/55)+"s";
- }catch(error){
-  if(request!==newsRequest)return;
-  const message=document.createElement("span");message.className="news-error";message.textContent=error.message+" ";
-  const retry=document.createElement("button");retry.type="button";retry.className="news-filter";retry.textContent="Réessayer";retry.addEventListener("click",loadNewsBrief);track.append(message,retry);
-  status.textContent="Actualités momentanément indisponibles";
- }finally{if(request===newsRequest)button.classList.remove("busy")}
-}
-document.querySelectorAll(".news-filter").forEach(b=>b.addEventListener("click",()=>{activeNewsTopic=b.dataset.news;loadNewsBrief()}));
-document.getElementById("newsRefresh").addEventListener("click",loadNewsBrief);
-loadNewsBrief();setInterval(loadNewsBrief,15*60*1000);
 
 function weatherLabel(code){
  if(code===0)return ["☀️","Ensoleillé"];
