@@ -286,13 +286,9 @@ body.light-mode .searchbar input,body.light-mode .field input,body.light-mode .f
       <button class="news-refresh" id="newsRefresh" type="button" aria-label="Actualiser les actualités">↻</button>
     </div>
     <div class="news-filters" id="newsFilters" aria-label="Filtrer les actualités">
-      <button class="news-filter active" type="button" data-news="all" aria-pressed="true">Tout</button>
-      <button class="news-filter" type="button" data-news="swiss" aria-pressed="false">Suisse</button>
-      <button class="news-filter" type="button" data-news="world" aria-pressed="false">Monde</button>
-      <button class="news-filter" type="button" data-news="economy" aria-pressed="false">Économie</button>
-      <button class="news-filter" type="button" data-news="crypto" aria-pressed="false">Crypto</button>
-      <button class="news-filter" type="button" data-news="tech" aria-pressed="false">Technologie</button>
-      <button class="news-filter" type="button" data-news="sport" aria-pressed="false">Sport</button>
+      <button class="news-filter active" type="button" data-news="Actu" aria-pressed="true">Actu</button>
+      <button class="news-filter" type="button" data-news="Éco" aria-pressed="false">Éco</button>
+      <button class="news-filter" type="button" data-news="Sport" aria-pressed="false">Sport</button>
     </div>
     <div class="news-window"><div class="news-track" id="newsTrack">
       <a class="news-item" href="https://www.rts.ch/info/" target="_blank" rel="noopener noreferrer"><b>RTS</b> Actualité suisse</a>
@@ -443,7 +439,7 @@ function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));loc
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:null}catch(e){return null}}
 function allLinks(){return [...defaults,...custom]}
-function renderQuickFavorites(){const grid=document.getElementById("quickFavorites");if(!grid)return;grid.replaceChildren();const items=allLinks().filter(x=>favorites.includes(x.id));items.forEach(x=>{const a=document.createElement("a");a.className="quick-link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";if(x.id==="iptv-private-player")a.addEventListener("click",e=>{e.preventDefault();openIptv()});const ico=document.createElement("span");ico.className="quick-ico";ico.textContent=x.icon||"★";const label=document.createElement("span");label.textContent=x.name;a.append(ico,label);grid.append(a)});if(!items.length)grid.textContent="Ajoutez des favoris avec ★ dans les rubriques."}
+function renderQuickFavorites(){const grid=document.getElementById("quickFavorites");if(!grid)return;grid.replaceChildren();const items=allLinks().filter(x=>favorites.includes(x.id)&&(!driveMode||["audio","tools"].includes(categoryGroup(x.cat))));items.forEach(x=>{const a=document.createElement("a");a.className="quick-link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";if(x.id==="iptv-private-player")a.addEventListener("click",e=>{e.preventDefault();openIptv()});const ico=document.createElement("span");ico.className="quick-ico";ico.textContent=x.icon||"★";const label=document.createElement("span");label.textContent=x.name;a.append(ico,label);grid.append(a)});if(!items.length)grid.textContent="Ajoutez des favoris avec ★ dans les rubriques."}
 let activeSportFilter="all";
 const sportGroups={
  breaking:["instant-foot","actu-foot","footballogue"],
@@ -459,7 +455,7 @@ document.querySelectorAll(".sport-filter").forEach(b=>b.addEventListener("click"
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const featured=[];
- const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?categoryGroup(x.cat)==="media":active==="favorites"?favorites.includes(x.id):active==="finance"?categoryGroup(x.cat)==="finance":categoryGroup(x.cat)===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
+ const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?categoryGroup(x.cat)==="media":active==="favorites"?favorites.includes(x.id):active==="finance"?categoryGroup(x.cat)==="finance":categoryGroup(x.cat)===active)&&(!driveMode||["audio","tools"].includes(categoryGroup(x.cat)))&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
  document.getElementById("marketPanel").hidden=driveMode||!(active==="home"||active==="finance");
  document.getElementById("newsPanel").hidden=driveMode||!(active==="home"||active==="finance");
  document.getElementById("weatherPanel").hidden=active!=="home";
@@ -542,7 +538,7 @@ function playIptv(url,name){
 }
 
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.cat;render()}));
-document.getElementById("driveModeBtn").addEventListener("click",()=>{driveMode=!driveMode;if(driveMode){const video=document.getElementById("iptvVideo");video.pause();video.removeAttribute("src");video.load();if(iptvHls){iptvHls.destroy();iptvHls=null}iptvDialog.close();if(!["home","audio","tools"].includes(active)){active="home";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat==="home"))}}render()});
+document.getElementById("driveModeBtn").addEventListener("click",()=>{driveMode=!driveMode;if(driveMode){document.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()});if(iptvHls){iptvHls.destroy();iptvHls=null}iptvDialog.close();if(!["home","audio","tools"].includes(active)){active="home";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat==="home"))}}render()});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";render()});
 
@@ -580,70 +576,35 @@ document.getElementById("weatherRefresh").addEventListener("click",()=>{
 });
 
 
-const newsTopics={
- all:{label:"Toutes les rubriques",query:"actualité Suisse monde économie sport technologie",gdelt:'(Switzerland OR Suisse OR world OR monde OR economy OR économie OR markets OR marchés OR bitcoin OR technologie OR technology)'},
- swiss:{label:"Suisse",query:"actualité Suisse Genève Zurich Lausanne Berne",gdelt:'(Suisse OR Switzerland OR Genève OR Geneva OR Zurich OR Lausanne OR Berne)'},
- world:{label:"Monde",query:"actualité internationale monde géopolitique",gdelt:'(international OR monde OR world OR diplomatie OR géopolitique OR conflit)'},
- economy:{label:"Économie",query:"actualité économie marchés financiers bourse inflation entreprises",gdelt:'(économie OR marchés financiers OR bourse OR inflation OR banques OR entreprises)'},
- crypto:{label:"Crypto",query:"actualité bitcoin cryptomonnaies ethereum blockchain",gdelt:'(bitcoin OR cryptomonnaies OR crypto OR ethereum OR blockchain)'},
- tech:{label:"Technologie",query:"actualité technologie intelligence artificielle numérique cybersécurité",gdelt:'(technologie OR intelligence artificielle OR numérique OR cybersécurité OR innovation OR science)'},
- sport:{label:"Sport",query:"actualité sport football résultats mercato tennis formule 1",gdelt:'(football OR soccer OR Ligue 1 OR Premier League OR Champions League OR mercato OR transferts OR résultats football OR tennis OR Formule 1)'}
-};
-let activeNewsTopic="all";
+let activeNewsTopic="Actu";
 let newsRequest=0;
-function addNewsItem(track,sourceName,title,url){
- try{const u=new URL(url);if(u.protocol!=="https:")return;const a=document.createElement("a");a.className="news-item";a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";const b=document.createElement("b");b.textContent=sourceName.slice(0,22).toUpperCase();const span=document.createElement("span");span.textContent=title;a.append(b,span);track.append(a)}catch(e){}
-}
-function animateNewsTrack(track){
- track.querySelectorAll("[data-copy='yes']").forEach(n=>n.remove());
- const originals=[...track.children];
- if(originals.length>1){originals.forEach(node=>{const copy=node.cloneNode(true);copy.dataset.copy="yes";track.append(copy)})}
- track.style.animationDuration=Math.max(32,originals.reduce((n,x)=>n+x.getBoundingClientRect().width+9,0)/55)+"s";
+function addNewsItem(track,item){
+ const a=document.createElement("a");a.className="news-item";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
+ const source=document.createElement("b");source.textContent=item.source||"RTS";
+ const title=document.createElement("span");title.textContent=item.title;
+ const time=document.createElement("small");time.textContent=item.published?new Date(item.published).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"";
+ a.append(source,title,time);track.append(a);
 }
 async function loadNewsBrief(){
- const request=++newsRequest,topic=newsTopics[activeNewsTopic],button=document.getElementById("newsRefresh"),track=document.getElementById("newsTrack"),status=document.getElementById("newsStatus");
- button.classList.add("busy");status.textContent="Recherche · "+topic.label+"…";
+ const request=++newsRequest,button=document.getElementById("newsRefresh"),track=document.getElementById("newsTrack"),status=document.getElementById("newsStatus");
+ button.classList.add("busy");status.textContent="Actualisation du flux RTS…";track.replaceChildren();
  document.querySelectorAll(".news-filter").forEach(b=>{const on=b.dataset.news===activeNewsTopic;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
- track.replaceChildren();
  try{
-  let articles=[];
-  const url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(topic.gdelt+" sourcelang:french")+"&mode=ArtList&format=json&maxrecords=18&sort=DateDesc";
-  const response=await fetch(url,{headers:{"Accept":"application/json"},cache:"no-store"});
-  if(!response.ok)throw new Error("GDELT indisponible");
-  const data=await response.json();
-  articles=(data.articles||[]).filter(x=>x.title&&x.url).slice(0,18).map(x=>({source:x.domain||"Média",title:x.title,url:x.url}));
-  if(!articles.length)throw new Error("Aucun article GDELT");
+  const response=await fetch("./data/news.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Flux indisponible (HTTP "+response.status+")");
+  const data=await response.json(),items=data.categories?.[activeNewsTopic]||[];
   if(request!==newsRequest)return;
-  articles.forEach(x=>addNewsItem(track,x.source,x.title,x.url));
-  status.textContent=topic.label+" · "+articles.length+" brèves · actualisé à "+new Date().toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
+  if(!items.length)throw new Error("Aucun titre disponible dans la rubrique "+activeNewsTopic+". Le flux RSS sera actualisé par GitHub Actions.");
+  items.slice(0,5).forEach(item=>addNewsItem(track,item));
+  status.textContent=activeNewsTopic+" · "+Math.min(5,items.length)+" titre(s) · "+(data.updated_at?new Date(data.updated_at).toLocaleString("fr-CH"):"date indisponible");
+  const originals=[...track.children];if(originals.length>1)originals.forEach(n=>track.append(n.cloneNode(true)));
+  track.style.animationDuration=Math.max(32,originals.reduce((n,x)=>n+x.getBoundingClientRect().width+9,0)/55)+"s";
  }catch(error){
-  try{
-   const rss="https://news.google.com/rss/search?q="+encodeURIComponent(topic.query)+"&hl=fr&gl=CH&ceid=CH:fr";
-   const proxy="https://api.allorigins.win/raw?url="+encodeURIComponent(rss);
-   const response=await fetch(proxy,{cache:"no-store"});if(!response.ok)throw new Error("RSS indisponible");
-   const xml=new DOMParser().parseFromString(await response.text(),"text/xml");
-   const items=[...xml.querySelectorAll("item")].slice(0,18);
-   if(!items.length)throw new Error("Aucune brève RSS");
-   if(request!==newsRequest)return;
-   items.forEach(item=>{const title=item.querySelector("title")?.textContent?.trim()||"Actualité";const link=item.querySelector("link")?.textContent?.trim();const source=item.querySelector("source")?.textContent?.trim()||"Google Actualités";if(link)addNewsItem(track,source,title,link)});
-   if(!track.children.length)throw new Error("Liens RSS invalides");
-   status.textContent=topic.label+" · "+track.children.length+" brèves · Google Actualités";
-  }catch(e){
-   if(request!==newsRequest)return;
-   const fallback={
-    all:[["RTS","https://www.rts.ch/info/","Actualité suisse et internationale"],["Reuters","https://www.reuters.com/","Monde et économie"]],
-    swiss:[["RTS","https://www.rts.ch/info/","Actualité suisse"],["20 minutes","https://www.20min.ch/fr","Actualité en Suisse"]],
-    world:[["BBC","https://www.bbc.com/news","Actualité internationale"],["France 24","https://www.france24.com/fr/","Le monde en continu"]],
-    economy:[["Reuters","https://www.reuters.com/markets/","Marchés et économie"],["RTS Économie","https://www.rts.ch/info/economie/","Économie suisse"]],
-    crypto:[["CoinDesk","https://www.coindesk.com/","Crypto et blockchain"],["Cointelegraph","https://cointelegraph.com/","Actualité crypto"]],
-    tech:[["Numerama","https://www.numerama.com/","Technologie et numérique"],["The Verge","https://www.theverge.com/","Tech et innovation"]],
-    sport:[["RTS Sport","https://www.rts.ch/sport/","Résultats et actualité sportive"],["L'Équipe","https://www.lequipe.fr/","Football et sport"],["BBC Sport","https://www.bbc.com/sport","Sport international"]]
-   }[activeNewsTopic]||[];
-   fallback.forEach(x=>addNewsItem(track,x[0],x[2],x[1]));
-   status.textContent="Flux d'articles indisponible · sources "+topic.label;
-  }
- }
- if(request===newsRequest){animateNewsTrack(track);button.classList.remove("busy")}
+  if(request!==newsRequest)return;
+  const message=document.createElement("span");message.className="news-error";message.textContent=error.message+" ";
+  const retry=document.createElement("button");retry.type="button";retry.className="news-filter";retry.textContent="Réessayer";retry.addEventListener("click",loadNewsBrief);track.append(message,retry);
+  status.textContent="Actualités momentanément indisponibles";
+ }finally{if(request===newsRequest)button.classList.remove("busy")}
 }
 document.querySelectorAll(".news-filter").forEach(b=>b.addEventListener("click",()=>{activeNewsTopic=b.dataset.news;loadNewsBrief()}));
 document.getElementById("newsRefresh").addEventListener("click",loadNewsBrief);
