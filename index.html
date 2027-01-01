@@ -262,6 +262,36 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
 
 .resume-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}.resume-row strong{font-size:18px}.resume-row span{flex:1;min-width:120px;color:var(--muted);font-size:15px}.resume-row .btn{min-height:48px;font-size:16px}.resume-row .btn:disabled{opacity:.45}
 #fullscreenBtn{min-height:60px;font-size:18px}
+
+/* Final compact layout: games have their own destination; news stays quiet and readable. */
+.news-panel{
+ margin:4px 0 16px;padding:12px 14px;
+ display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ background:rgba(20,29,41,.72);border:1px solid #2b394a;border-radius:12px;
+ box-shadow:none;overflow:visible
+}
+.news-head{flex:0 0 auto;margin:0}
+.news-head>div{display:flex;align-items:baseline;gap:7px}
+.news-head strong{font-size:13px;letter-spacing:0;color:#edf3fa}
+.news-head small{font-size:10px;color:#8f9eae}
+.news-filters{display:flex;flex:1 1 520px;gap:7px;overflow-x:auto;padding:0;scrollbar-width:thin}
+.news-filter{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ min-height:34px;padding:7px 12px;border:1px solid #344459;border-radius:8px;
+ background:#192432;color:#dce6f0;font-size:11px;font-weight:600;
+ text-decoration:none;transition:background .15s,border-color .15s
+}
+.news-filter:hover{background:#223348;border-color:#6c89a7}
+.news-foot{display:none}
+@media(max-width:650px){
+ .news-panel{display:block;padding:11px;margin:4px 0 13px}
+ .news-head{margin-bottom:8px}
+ .news-filters{flex-wrap:nowrap;gap:6px;padding-bottom:2px}
+ .news-filter{min-height:36px;padding:7px 10px}
+}
+body.compact-mode .news-panel{padding:8px 11px;margin-bottom:10px}
+body.compact-mode .news-filter{min-height:30px;padding:5px 9px}
+
 </style>
 </head>
 <body>
@@ -276,7 +306,7 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
   <nav class="tabs" id="tabs" aria-label="Navigation principale">
-    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="audio">Audio</button><button class="tab" data-cat="media">Vidéo</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Infos</button>
+    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="audio">Audio</button><button class="tab" data-cat="media">Vidéo</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Infos</button>
   </nav>
   <section class="quick-panel" id="quickPanel" aria-label="Favoris rapides"><div class="resume-row"><strong>Reprendre</strong><span id="resumeLabel">Aucune activité récente</span><button class="btn" id="resumeBtn" type="button" disabled>Reprendre</button></div>
     <div class="quick-head"><strong>★ Favoris rapides</strong><span>Accès direct</span></div>
@@ -310,7 +340,7 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
       <a class="news-filter" href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer">Reuters</a>
       <a class="news-filter" href="https://www.france24.com/fr/" target="_blank" rel="noopener noreferrer">France 24</a>
     </div>
-    <div class="news-foot">Escale ne récupère, ne copie et ne republie aucun titre RSS.</div>
+    
   </section>
 
 
@@ -434,11 +464,11 @@ const defaults = [
  {id:"x-nasdaq",name:"Nasdaq",desc:"Actualités et informations de marché",url:"https://x.com/Nasdaq",cat:"finance",icon:"N",tag:"X · bourse"},
  {id:"x-coindesk",name:"CoinDesk",desc:"Actualité crypto et actifs numériques",url:"https://x.com/CoinDesk",cat:"finance",icon:"₿",tag:"X · crypto"},
   ];
-const labels={home:"",media:"Vidéo",audio:"Audio",tools:"Navigation",finance:"Infos",favorites:"Mes favoris"};
+const labels={home:"",media:"Vidéo",games:"Jeux",audio:"Audio",tools:"Navigation",finance:"Infos",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
 let driveMode=false;
 let lightMode=false;
-const categoryGroup=cat=>({tv:"media",films:"media",iptv:"media",games:"media",pause:"media",podcast:"audio",islam:"audio",sport:"finance",finance:"finance",audio:"audio",tools:"tools",media:"media",video:"media",infos:"finance"}[cat]||"media");
+const categoryGroup=cat=>({tv:"media",films:"media",iptv:"media",games:"games",pause:"media",podcast:"audio",islam:"audio",sport:"finance",finance:"finance",audio:"audio",tools:"tools",media:"media",video:"media",infos:"finance"}[cat]||"media");
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
