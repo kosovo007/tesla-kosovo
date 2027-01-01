@@ -1,10 +1,61 @@
 {
-  "updated_at": null,
+  "updated_at": "2027-01-01T15:43:41.904520+00:00",
   "source": "RTS",
-  "terms": "Usage privé uniquement selon la mention du flux",
+  "terms": "Flux RTS indiqué pour usage privé",
   "categories": {
-    "Actu": [],
-    "Éco": [],
-    "Sport": []
+    "Actu": [
+      {
+        "title": "Dix-huit morts dont deux enfants dans des frappes israéliennes dans la bande de Gaza",
+        "url": "https://www.rts.ch/info/monde/2027/article/gaza-18-morts-dont-2-enfants-dans-des-frappes-israeliennes-29463978.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 14:50:46 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "Il y a 50 ans: les grands événements de 1977",
+        "url": "https://www.rts.ch/archives/grands-formats/2027/grand-format/1977-retour-sur-les-grands-evenements-d-il-y-a-50-ans-29403989.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 14:30:00 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "Léon XIV: \"Dans le tourbillon des changements, la soif de paix et de liberté grandit\"",
+        "url": "https://www.rts.ch/info/monde/2027/article/leon-xiv-le-pape-met-en-garde-contre-le-culte-du-pouvoir-29463810.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 14:28:55 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "Football - Johan Manzambi: \"J'espère que les années à venir seront encore meilleures\"",
+        "url": "https://www.rts.ch/sport/football/2027/article/johan-manzambi-j-espere-que-les-annees-a-venir-seront-meilleures-29463773.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 13:47:09 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "Aux quatre coins du monde, des peuples luttent pour faire survivre leur langue",
+        "url": "https://www.rts.ch/info/societe/2027/article/langues-menacees-des-peuples-luttent-pour-leur-survie-29462532.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 13:19:33 GMT",
+        "source": "RTS"
+      }
+    ],
+    "Éco": [
+      {
+        "title": "La création d'entreprises a atteint un niveau record en Suisse en 2026",
+        "url": "https://www.rts.ch/info/economie/2027/article/creation-d-entreprises-record-de-56-179-inscriptions-en-2026-29463651.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 09:10:41 GMT",
+        "source": "RTS"
+      }
+    ],
+    "Sport": [
+      {
+        "title": "Football - Johan Manzambi: \"J'espère que les années à venir seront encore meilleures\"",
+        "url": "https://www.rts.ch/sport/football/2027/article/johan-manzambi-j-espere-que-les-annees-a-venir-seront-meilleures-29463773.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 13:47:09 GMT",
+        "source": "RTS"
+      },
+      {
+        "title": "139 francs pour une journée de ski, un nouveau record constaté en Suisse",
+        "url": "https://www.rts.ch/info/suisse/2027/article/forfaits-de-ski-139-francs-la-journee-un-record-en-suisse-29462998.html?rts_source=rss_t",
+        "published": "Fri, 01 Jan 2027 07:13:13 GMT",
+        "source": "RTS"
+      }
+    ]
   }
 }
