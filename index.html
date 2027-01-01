@@ -491,7 +491,7 @@ function render(){
  if(!list.length){if(!grid.children.length)grid.innerHTML='<div class="empty">Aucun raccourci trouvé.<br>Essayez une autre recherche ou ajoutez votre propre lien.</div>';return}
  grid.innerHTML="";
  list.forEach(x=>{
-  const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";
+  const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>saveResume(x));
   if(x.id==="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();openIptv()})}
   if(x.id.startsWith("iptv-")&&x.id!=="iptv-private-player"){a.addEventListener("click",e=>{e.preventDefault();document.getElementById("iptvUrl").value=x.url;openIptv();document.getElementById("loadIptv").click()})}
   const top=document.createElement("div");top.className="tile-top";
@@ -569,7 +569,7 @@ document.getElementById("addForm").addEventListener("submit",e=>{
  const id="custom-"+Date.now();custom.push({id,name,desc:"Raccourci personnel",url,cat,icon:"★",tag:"Personnalisé"});save();e.target.reset();dlg.close();active=cat;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat===cat));render();
 });
 function tick(){const d=new Date();document.getElementById("time").textContent=d.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});document.getElementById("date").textContent=d.toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"})}
-tick();setInterval(tick,30000);render();
+tick();setInterval(tick,30000);render();renderResume();
 
 const compactButton=document.getElementById("compactBtn");
 function setCompactMode(enabled){
