@@ -7,6 +7,8 @@ Portail web personnel indépendant, conçu pour un navigateur embarqué.
 - Favoris et raccourcis personnalisés conservés localement dans le navigateur.
 - Thèmes sombre et clair.
 - Mode Conduite / Stationné manuel : le mode Conduite masque les contenus vidéo et arrête le lecteur vidéo ; il ne détecte pas l'état réel du véhicule et ne remplace pas les verrouillages de sécurité.
+- Bouton Plein écran utilisant l'API native du navigateur, uniquement lorsque le mode Stationné est sélectionné.
+- Reprendre : dernier raccourci consulté conservé localement sur l'appareil.
 - Radio : raccourcis vers les lecteurs officiels, dont RMC (https://rmc.bfmtv.com/en-direct/). Le dock fixe ouvre le lecteur de la station ; il ne rediffuse pas de flux propriétaire.
 - Match : calendrier public ESPN à titre indicatif, équipes favorites locales et liens RTS / blue Sport.
 - Actualités : digest personnel de titres RTS issus du flux RSS indiqué comme réservé à un usage privé. Le workflow ne copie que titres, liens et dates, cinq au maximum par catégorie lorsqu'ils sont disponibles.
@@ -14,6 +16,10 @@ Portail web personnel indépendant, conçu pour un navigateur embarqué.
 
 ## Confidentialité IPTV
 Les URL et identifiants saisis restent en mémoire dans l'onglet. Ils ne sont pas envoyés à Escale, GitHub Actions ou un service proxy et ne sont pas enregistrés dans le dépôt ou localStorage. Lorsque l'utilisateur charge une playlist, le navigateur contacte directement le fournisseur : celui-ci reçoit nécessairement les identifiants. Une requête cross-origin peut échouer si le fournisseur n'autorise pas CORS. Les URL HTTP sont refusées depuis cette page HTTPS (contenu mixte). La lecture dépend du format, du codec et du support HLS natif ou HLS.js du navigateur.
+
+## Fonctions non intégrées
+- Le transfert téléphone → voiture par QR nécessite un relais HTTPS sécurisé avec stockage temporaire, jetons à usage unique, expiration et suppression automatique. GitHub Pages seul ne peut pas recevoir ni remettre une configuration depuis le téléphone ; aucun relais externe n'est actuellement provisionné. Les identifiants IPTV ne doivent jamais être placés dans un QR public ou une URL de suivi.
+- Les alertes buts/penalties en direct ne sont pas activées : aucune source d'événements fiable et autorisée n'a encore été intégrée pour toutes les compétitions demandées. Le calendrier ESPN actuel est indicatif et ne suffit pas à garantir les événements de penalty.
 
 ## Publication
 GitHub Pages est configuré pour publier depuis main. Les changements de cette proposition sont sur feature/escale-refresh et ne seront pas publiés tant que la PR n'aura pas été fusionnée.
