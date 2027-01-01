@@ -1,0 +1,31 @@
+name: Check Escale
+
+on:
+  push:
+    branches: ["feature/escale-refresh"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check Python syntax
+        run: python -m py_compile .github/scripts/fetch_news.py .github/scripts/check_site.py
+      - name: Check HTML and inline JavaScript syntax
+        run: |
+          python .github/scripts/check_site.py
+          node --check /tmp/escale-app.js
+      - name: Ensure old brand text is absent
+        run: |
+          ! grep -Rni "TESLA KOSOVO\|Portail Kosovo pour Tesla" index.html README.md .github
