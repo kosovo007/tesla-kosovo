@@ -28,4 +28,4 @@ jobs:
           node --check /tmp/escale-app.js
       - name: Ensure old brand text is absent
         run: |
-          ! grep -Rni "TESLA KOSOVO\|Portail Kosovo pour Tesla" index.html README.md .github/workflows
+          ! grep -ni "TESLA KOSOVO\|Portail Kosovo pour Tesla" index.html README.md
