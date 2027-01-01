@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="Portail Kosovo pour Tesla — portail multimédia personnel pour navigateur embarqué.">
-<title>TESLA KOSOVO</title>
+<title>Escale — Portail pour navigateur embarqué</title>
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#e82127;--red2:#ff454b;--text:#f5f5f5;--muted:#a5a5a5;--line:#303030;--green:#73d69a}
 *{box-sizing:border-box}
@@ -200,21 +200,39 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+/* Escale 3.0 — cockpit palette and fixed navigation */
+:root{--bg:#080b10;--panel:#111821;--panel2:#18222e;--red:#168bff;--red2:#62b4ff;--line:#29394b;--ice:#168bff}
+body{background:radial-gradient(ellipse at 50% -20%,#10253b 0,#0b111a 38%,#080b10 75%)}
+.mark{background:#168bff;box-shadow:0 0 22px #168bff44}
+.btn.primary,.tab.active{background:linear-gradient(135deg,#168bff,#0864c5);border-color:#168bff;box-shadow:0 5px 18px #168bff30}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:center;gap:8px;padding:9px max(12px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));background:rgba(8,12,18,.96);border-top:1px solid #26394d;backdrop-filter:blur(14px);box-shadow:0 -8px 28px #0008}
+.tab{flex:1 1 0;max-width:210px;min-height:52px;padding:12px 10px;font-size:16px;border-radius:13px;background:#17212c;border-color:#304358}
+main{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.quick-panel{order:-1}.quick-link{min-height:104px;font-size:16px}.quick-ico{background:#173452;color:#8ccaff}
+.tile{min-height:150px}.tile strong{font-size:18px}.tile small{font-size:14px}
+.weather-panel,.news-panel,.market-panel,.quick-panel,.tile{border-color:#2a4057}
+.mode-btn[aria-pressed="true"]{background:#173452;border-color:#168bff;color:#b8ddff}
+body.drive-mode .market-panel,body.drive-mode .news-panel{display:none!important}
+body.drive-mode .quick-panel{display:block}
+body.drive-mode .quick-link{min-height:86px}
+body.drive-mode .tile{display:none!important}
+@media(max-width:600px){.tabs{gap:5px}.tab{font-size:14px;min-height:50px;padding:10px 4px}.top-actions{gap:5px}.top-actions .btn{padding:9px 8px;font-size:11px}.brand small{font-size:8px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><div class="mark">T</div><div><strong>TESLA KOSOVO</strong><small>PERSONAL MEDIA PORTAL</small></div></div>
-  <div class="top-actions"><button class="btn" id="compactBtn" type="button" aria-pressed="false">▤ Vue compacte</button><button class="btn" id="favView" type="button">★ Favoris</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
+  <div class="brand"><div class="mark">E</div><div><strong>ESCALE</strong><small>PORTAIL POUR NAVIGATEUR EMBARQUÉ</small></div></div>
+  <div class="top-actions"><button class="btn mode-btn" id="driveModeBtn" type="button" aria-pressed="false">Mode stationné</button><button class="btn" id="compactBtn" type="button" aria-pressed="false">Vue compacte</button><button class="btn primary" id="addBtn" type="button">＋ Ajouter</button></div>
 </header>
 <main>
   <section class="hero">
-    <div><div class="eyebrow">TESLA KOSOVO · VOTRE TABLEAU DE BORD</div><h1>Tout votre univers, au même endroit.</h1><p>Médias, navigation, marchés et actualités.</p></div>
+    <div><div class="eyebrow">ESCALE · VOTRE TABLEAU DE BORD</div><h1>Tout votre univers, au même endroit.</h1><p>Médias, navigation, marchés et actualités.</p></div>
     <div class="clock"><strong id="time">--:--</strong><span id="date">Chargement…</span></div>
   </section>
   <div class="searchbar"><input id="search" type="search" placeholder="Rechercher un service ou un raccourci…" autocomplete="off"><button class="btn" id="clearSearch" type="button">Effacer</button></div>
-  <nav class="tabs" id="tabs" aria-label="Catégories">
-    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="media">TV & films</button><button class="tab" data-cat="iptv">IPTV</button><button class="tab" data-cat="audio">Radio</button><button class="tab" data-cat="games">Jeux</button><button class="tab" data-cat="pause">Pause & détente</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Finance & actualité</button><button class="tab" data-cat="sport">Sport</button><button class="tab" data-cat="favorites">Favoris</button>
+  <nav class="tabs" id="tabs" aria-label="Navigation principale">
+    <button class="tab active" data-cat="home">Accueil</button><button class="tab" data-cat="audio">Audio</button><button class="tab" data-cat="media">Vidéo</button><button class="tab" data-cat="tools">Navigation</button><button class="tab" data-cat="finance">Infos</button>
   </nav>
   <section class="market-panel" id="marketPanel" aria-label="Marchés en bref">
     <div class="market-top"><strong>Marchés en bref</strong><span>Cotations indicatives · possibles délais</span></div>
@@ -257,13 +275,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <div class="news-foot">Titres issus de sources externes · ouverture sur le site du média</div>
   </section>
 
-  <section class="weather-panel" id="weatherPanel" aria-label="Météo locale">
-    <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Position locale · <span id="weatherSummary">Recherche de votre position…</span></div></div></div>
-    <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
-    <div class="weather-forecast" id="weatherForecast" aria-label="Prévisions météo sur cinq jours"></div>
-  </section>
-  <section class="quick-panel" id="quickPanel" aria-label="Favoris Tesla">
-    <div class="quick-head"><strong>★ Favoris Tesla</strong><span>Accès rapide · grandes zones tactiles</span></div>
+  <section class="quick-panel" id="quickPanel" aria-label="Favoris rapides">
+    <div class="quick-head"><strong>★ Favoris rapides</strong><span>Accès direct</span></div>
     <div class="quick-grid">
       <a class="quick-link" href="https://radio.garden/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">◉</span><span>Radio</span></a>
       <a class="quick-link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">♫</span><span>YouTube Music</span></a>
@@ -272,6 +285,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
       <a class="quick-link" href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer"><span class="quick-ico">₿</span><span>BTC / USD</span></a>
     </div>
   </section>
+  <section class="weather-panel" id="weatherPanel" aria-label="Météo locale">
+    <div class="weather-main"><div class="weather-icon" id="weatherIcon">🌤️</div><div><div class="weather-temp" id="weatherTemp">--°</div><div class="weather-place">Position locale · <span id="weatherSummary">Recherche de votre position…</span></div></div></div>
+    <div class="weather-right"><div id="weatherRange">Max --° · Min --°</div><div class="weather-detail" id="weatherWind">Vent -- km/h</div><div class="weather-tools"><span id="weatherUpdated">Mise à jour en attente</span><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Actualiser la météo">↻</button></div></div>
+    <div class="weather-forecast" id="weatherForecast" aria-label="Prévisions météo sur cinq jours"></div>
+  </section>
+
   <div class="sport-subnav" id="sportSubnav" hidden aria-label="Rubriques football">
     <button class="sport-filter active" type="button" data-sport-filter="all" aria-pressed="true">Tout</button>
     <button class="sport-filter" type="button" data-sport-filter="breaking" aria-pressed="false">⚡ Breaking</button>
@@ -293,8 +312,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     <a class="tile" href="https://cm0102reborn.com/play-cm-01-02-online/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">⚽</div></div><strong>Championship Manager 01/02</strong><small>Jeu de management football</small><span class="tag">En ligne</span></a>
     <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
   </section>
-  <div class="notice"><strong>À utiliser à l'arrêt.</strong> La vidéo et les jeux sont réservés au véhicule stationné. Pour la musique, utilisez un service audio et gardez les commandes hors de portée de distraction. Ne contournez jamais les verrouillages de sécurité du véhicule. IPTV reste accessible à l’arrêt ; la lecture en mouvement dépend des restrictions du véhicule et de la loi locale. Les services externes peuvent nécessiter un compte ou être indisponibles selon le navigateur Tesla. Les jeux sont réservés au véhicule stationné. Le lecteur IPTV propose des playlists gratuites publiées sur GitHub. Les catalogues communautaires peuvent contenir des liens indisponibles ou soumis à des restrictions territoriales ; privilégiez les flux explicitement autorisés par leurs diffuseurs. Les jeux sont réservés au véhicule stationné.</div>
-  <footer>TESLA KOSOVO · Portail indépendant non affilié à Tesla, Inc.<br>Les liens ouvrent les sites officiels dans le navigateur. Version 2.6 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <div class="notice"><strong>Sécurité :</strong> vidéos et jeux uniquement à l’arrêt. En conduite, utilisez seulement l’audio et la navigation sans détourner votre attention. Ne contournez jamais les sécurités du véhicule.</div>
+  <footer>ESCALE · Portail indépendant pour navigateur embarqué<br>Les liens ouvrent les sites officiels dans le navigateur. Version 3.0 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 
 <dialog id="iptvDialog">
@@ -391,8 +410,9 @@ const defaults = [
  {id:"x-nasdaq",name:"Nasdaq",desc:"Actualités et informations de marché",url:"https://x.com/Nasdaq",cat:"finance",icon:"N",tag:"X · bourse"},
  {id:"x-coindesk",name:"CoinDesk",desc:"Actualité crypto et actifs numériques",url:"https://x.com/CoinDesk",cat:"finance",icon:"₿",tag:"X · crypto"},
   ];
-const labels={home:"",media:"TV & films",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Radio",tools:"Navigation",games:"Jeux rétro & classiques",pause:"Pause & détente",finance:"Finance & actualité",sport:"Sport",favorites:"Mes favoris"};
+const labels={home:"",media:"Vidéo",tv:"TV & replay",films:"Films & streaming",iptv:"IPTV personnelle",audio:"Audio",tools:"Navigation",games:"Jeux rétro & classiques",pause:"Pause & détente",finance:"Infos",sport:"Sport",favorites:"Mes favoris"};
 let custom=load("tu_custom",[]), favorites=load("tu_favs",["youtube","waze"]), active="home";
+let driveMode=false;
 function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function save(){try{localStorage.setItem("tu_custom",JSON.stringify(custom));localStorage.setItem("tu_favs",JSON.stringify(favorites))}catch(e){}}
 ["youtube","waze"].forEach(id=>{if(!favorites.includes(id))favorites.push(id)});save();
@@ -413,11 +433,16 @@ document.querySelectorAll(".sport-filter").forEach(b=>b.addEventListener("click"
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const featured=[];
- const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films"].includes(x.cat):active==="favorites"?favorites.includes(x.id):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
- document.getElementById("marketPanel").hidden=!(active==="home"||active==="finance");
- document.getElementById("newsPanel").hidden=!(active==="home"||active==="finance");
+ const list=allLinks().filter(x=>(active==="home"?featured.includes(x.id):active==="media"?["tv","films","iptv"].includes(x.cat):active==="favorites"?favorites.includes(x.id):active==="finance"?["finance","sport"].includes(x.cat):x.cat===active)&&(!q||(x.name+" "+x.desc+" "+x.tag).toLowerCase().includes(q))&&(active!=="sport"||activeSportFilter==="all"||(sportGroups[activeSportFilter]||[]).includes(x.id)));
+ document.getElementById("marketPanel").hidden=driveMode||!(active==="home"||active==="finance");
+ document.getElementById("newsPanel").hidden=driveMode||!(active==="home"||active==="finance");
  document.getElementById("weatherPanel").hidden=active!=="home";
  document.getElementById("quickPanel").hidden=active!=="home";
+ document.getElementById("driveModeBtn").textContent=driveMode?"Mode conduite":"Mode stationné";
+ document.getElementById("driveModeBtn").setAttribute("aria-pressed",String(driveMode));
+ document.body.classList.toggle("drive-mode",driveMode);
+ document.querySelectorAll(".tab").forEach(b=>{b.hidden=driveMode&&!["home","audio","tools"].includes(b.dataset.cat)});
+ document.getElementById("addBtn").hidden=driveMode;
  updateSportSubnav();
  document.getElementById("sectionHead").hidden=active==="home";
  document.getElementById("grid").hidden=active==="home";
@@ -489,9 +514,10 @@ function playIptv(url,name){
 }
 
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.cat;render()}));
+document.getElementById("driveModeBtn").addEventListener("click",()=>{driveMode=!driveMode;if(driveMode&&!["home","audio","tools"].includes(active)){active="home";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat==="home"))}render()});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";render()});
-document.getElementById("favView").addEventListener("click",()=>{active="favorites";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat==="favorites"));render()});
+
 const dlg=document.getElementById("addDialog");
 document.getElementById("addBtn").addEventListener("click",()=>dlg.showModal());
 document.getElementById("closeDialog").addEventListener("click",()=>dlg.close());
