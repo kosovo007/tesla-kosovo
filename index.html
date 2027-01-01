@@ -242,6 +242,9 @@ body.light-mode .searchbar input,body.light-mode .field input,body.light-mode .f
 .audio-dock strong{font-size:15px}.audio-dock select{min-width:0;flex:1;min-height:48px;background:#172331;color:#fff;border:1px solid #40546a;border-radius:9px;padding:8px;font-size:16px}.audio-dock button{min-height:48px;font-size:16px}
 .info-match{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.info-match a{display:inline-flex;align-items:center;min-height:52px;padding:10px 14px;margin:5px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-size:16px}
 @media(max-width:600px){.audio-dock{left:7px;right:7px;gap:6px;padding:7px}.audio-dock strong{display:none}.audio-dock button{font-size:14px;padding:7px}}
+
+/* Unified monochrome icon treatment */
+.ico,.quick-ico{filter:grayscale(1);background:#172a3d;color:#d8e6f5}
 </style>
 </head>
 <body>
@@ -315,21 +318,9 @@ body.light-mode .searchbar input,body.light-mode .field input,body.light-mode .f
     <button class="sport-filter" type="button" data-sport-filter="journalists" aria-pressed="false">📰 Journalistes</button>
   </div>
   <div class="section-head" id="sectionHead"><h2 id="sectionTitle">À découvrir</h2><span id="count"></span></div>
-  <section class="grid" id="grid" aria-live="polite">
-    <a class="tile" href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">🇨🇭</div></div><strong>RTS Play</strong><small>Télévision et replay suisses</small><span class="tag">Suisse</span></a>
-    <a class="tile" href="https://www.arte.tv/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">A</div></div><strong>ARTE</strong><small>Culture, cinéma et documentaires</small><span class="tag">Gratuit</span></a>
-    <a class="tile" href="https://pleyr.net/en" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">▶</div></div><strong>Pleyr – lecteur IPTV web</strong><small>Lecteur M3U dans le navigateur</small><span class="tag">IPTV</span></a>
-    <a class="tile" href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Bitcoin – BTC/USD</strong><small>Cours et graphique TradingView</small><span class="tag">Finance</span></a>
-    <a class="tile" href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">500</div></div><strong>S&P 500</strong><small>Indice américain</small><span class="tag">Finance</span></a>
-    <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">▶</div></div><strong>YouTube</strong><small>Vidéos et créateurs</small><span class="tag">Vidéo</span></a>
-    <a class="tile" href="https://radio.garden/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">◉</div></div><strong>Radio Garden</strong><small>Radios du monde entier</small><span class="tag">Radio</span></a>
-    <a class="tile" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">📍</div></div><strong>Google Maps</strong><small>Cartes et itinéraires</small><span class="tag">Navigation</span></a>
-    <a class="tile" href="https://www.waze.com/live-map/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">➤</div></div><strong>Waze</strong><small>Navigation et trafic en temps réel</small><span class="tag">Navigation</span></a>
-    <a class="tile" href="https://cm0102reborn.com/play-cm-01-02-online/" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">⚽</div></div><strong>Championship Manager 01/02</strong><small>Jeu de management football</small><span class="tag">En ligne</span></a>
-    <a class="tile" href="https://www.youtube.com/@CryptoLeTrone/videos" target="_blank" rel="noopener noreferrer"><div class="tile-top"><div class="ico">₿</div></div><strong>Crypto Le Trône</strong><small>Toutes les vidéos de la chaîne</small><span class="tag">Podcast</span></a>
-  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
   <div class="notice"><strong>Sécurité :</strong> en mode Conduite, vidéo et jeux sont masqués et la lecture vidéo est arrêtée. Ne manipulez pas le portail en roulant et ne contournez aucun verrouillage du véhicule.</div>
-  <footer>ESCALE · Portail indépendant pour navigateur embarqué<br>Les liens ouvrent les sites officiels dans le navigateur. Version 3.1 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
+  <footer>ESCALE · Portail indépendant pour navigateur embarqué<br>Les liens ouvrent les sites officiels dans le navigateur. Version 3.2 · Préférences conservées sur cet appareil si le navigateur autorise le stockage local.</footer>
 </main>
 <div class="audio-dock" id="audioDock" aria-label="Raccourci radio"><strong>Audio</strong><select id="radioChoice" aria-label="Choisir une radio"><option value="https://rmc.bfmtv.com/en-direct/">RMC – direct officiel</option><option value="https://www.radiofrance.fr/franceinfo/direct">franceinfo</option><option value="https://www.radiofrance.fr/franceinter/direct">France Inter</option><option value="https://www.nostalgie.fr/radio">Nostalgie</option><option value="https://www.rfi.fr/">RFI</option><option value="https://radio.garden/">Radio Garden</option></select><button class="btn primary" id="openRadio" type="button">Ouvrir le direct</button></div>
 
@@ -416,7 +407,7 @@ const defaults = [
 
  {id:"tv-btc",name:"Bitcoin – BTC/USD",desc:"Cours et graphique TradingView",url:"https://www.tradingview.com/symbols/BTCUSD/",cat:"finance",icon:"₿",tag:"Crypto · BTC"},
   {id:"tv-sp500",name:"S&P 500",desc:"Indice américain de référence",url:"https://www.tradingview.com/symbols/SPX/",cat:"finance",icon:"500",tag:"Indice US"},
- {id:"tv-nasdaq",name:"NASDAQ Composite",desc:"Indice des valeurs technologiques",url:"https://www.tradingview.com/symbols/NASDAQ-IXIC/",cat:"finance",icon:"N",tag:"Indice US"},
+ {id:"tv-nasdaq",name:"Nasdaq 100 – NDX",desc:"Indice des 100 grandes valeurs non financières du Nasdaq",url:"https://www.tradingview.com/symbols/NASDAQ-NDX/",cat:"finance",icon:"N",tag:"Indice US"}
  {id:"tv-dxy",name:"Dollar Index – DXY",desc:"Force du dollar américain face à un panier de devises",url:"https://www.tradingview.com/symbols/TVC-DXY/",cat:"finance",icon:"$",tag:"Dollar US"},
  {id:"tv-usdchf",name:"USD / CHF",desc:"Taux de change dollar – franc suisse",url:"https://www.tradingview.com/symbols/USDCHF/",cat:"finance",icon:"CHF",tag:"Forex"},
   {id:"tv-gold",name:"Or – XAU/USD",desc:"Cours de l'or en dollars",url:"https://www.tradingview.com/symbols/XAUUSD/",cat:"finance",icon:"Au",tag:"Matières premières"},
