@@ -337,7 +337,10 @@ body.light-mode .searchbar input,body.light-mode .field input,body.light-mode .f
 <dialog id="iptvDialog">
   <div class="modal-head"><h3>Lecteur IPTV privé</h3><button class="btn" id="closeIptv" type="button" aria-label="Fermer">✕</button></div>
   <p class="hint">Votre URL reste en mémoire dans cette page et n’est pas envoyée à notre site ni enregistrée dans GitHub. « Ouvrir la source » ouvre directement l’adresse du fournisseur ; « Charger la playlist » contacte directement ce fournisseur depuis votre navigateur (requête CORS). Le fournisseur reçoit donc votre URL et peut voir vos identifiants : utilisez uniquement un fournisseur de confiance.</p>
-  <div class="field"><label for="iptvUrl">Adresse privée de votre playlist</label><input id="iptvUrl" type="url" autocomplete="off" placeholder="https://fournisseur.example/get.php?..."></div>
+  <div class="field"><label for="iptvUrl">Adresse privée M3U / M3U Plus</label><input id="iptvUrl" type="url" autocomplete="off" placeholder="https://fournisseur.example/playlist.m3u"></div>
+  <details><summary>Ou préparer une URL avec identifiants Xtream</summary><div class="field"><label for="xtreamBase">Adresse HTTPS du fournisseur</label><input id="xtreamBase" type="url" autocomplete="off" placeholder="https://serveur.example:port"></div><div class="field"><label for="xtreamUser">Identifiant</label><input id="xtreamUser" type="text" autocomplete="off"></div><div class="field"><label for="xtreamPass">Mot de passe</label><input id="xtreamPass" type="password" autocomplete="new-password"></div><button class="btn" id="prepareXtream" type="button">Préparer l’adresse M3U</button></details>
+  <div class="field"><label for="iptvSearch">Rechercher une chaîne</label><input id="iptvSearch" type="search" placeholder="Nom de chaîne"></div>
+  <label><input id="iptvSportOnly" type="checkbox"> Filtrer les chaînes sportives</label>
   <div class="modal-actions"><button class="btn" id="openIptvUrl" type="button">Ouvrir la source</button><button class="btn primary" id="loadIptv" type="button">Charger la playlist</button></div>
   <p id="iptvStatus" class="hint" aria-live="polite">Les flux doivent provenir d'un abonnement auquel vous êtes autorisé à accéder.</p>
   <div id="iptvChannels" class="iptv-channels"></div>
@@ -493,9 +496,14 @@ function render(){
 
 const iptvDialog=document.getElementById("iptvDialog");
 let iptvHls=null;
+let iptvChannelData=[];
+let iptvFavorites=new Set();
 function iptvMessage(message){document.getElementById("iptvStatus").textContent=message}
 function openIptv(){iptvDialog.showModal()}
 document.getElementById("closeIptv").addEventListener("click",()=>iptvDialog.close());
+document.getElementById("prepareXtream").addEventListener("click",()=>{try{const base=new URL(document.getElementById("xtreamBase").value.trim());if(base.protocol!=="https:")throw new Error("Le serveur doit utiliser HTTPS.");const user=document.getElementById("xtreamUser").value.trim(),pass=document.getElementById("xtreamPass").value;if(!user||!pass)throw new Error("Saisissez l’identifiant et le mot de passe.");base.pathname=base.pathname.replace(/\\/$/,"")+"/get.php";base.search=new URLSearchParams({username:user,password:pass,type:"m3u_plus",output:"ts"}).toString();document.getElementById("iptvUrl").value=base.href;iptvMessage("Adresse préparée dans cette page uniquement. Les identifiants seront transmis directement au fournisseur lors du chargement.");}catch(e){iptvMessage(e.message||"Impossible de préparer l’adresse.");}});
+document.getElementById("iptvSearch").addEventListener("input",renderIptvChannels);
+document.getElementById("iptvSportOnly").addEventListener("change",renderIptvChannels);
 document.getElementById("openIptvUrl").addEventListener("click",()=>{
  const url=safeUrl(document.getElementById("iptvUrl").value.trim());
  if(!url){iptvMessage("Saisissez une adresse HTTPS valide. Les sources HTTP non chiffrées ne sont pas prises en charge ici.");return}
@@ -518,17 +526,13 @@ document.getElementById("loadIptv").addEventListener("click",async()=>{
    if(line.trim()&&!line.startsWith("#")&&safeUrl(line.trim()))channels.push({name:current,url:line.trim()});
   }
   if(!channels.length)throw new Error("Aucune chaîne HTTPS trouvée dans cette playlist.");
-  channels.forEach(channel=>{
-   const b=document.createElement("button");b.type="button";b.className="iptv-channel";
-   const name=document.createElement("span");name.textContent=channel.name;
-   const play=document.createElement("span");play.textContent="▶";
-   b.append(name,play);b.addEventListener("click",()=>playIptv(channel.url,channel.name));list.append(b);
-  });
+  iptvChannelData=channels;renderIptvChannels();
   iptvMessage(channels.length+" chaîne(s) trouvée(s). Sélectionnez une chaîne pour lancer la lecture.");
  }catch(error){
   iptvMessage("Impossible de lire la playlist dans ce navigateur : "+error.message+". Le fournisseur peut bloquer les requêtes externes (CORS) ou exiger une connexion HTTPS. Essayez « Ouvrir la source » ou contactez son support.");
  }
 });
+function renderIptvChannels(){const list=document.getElementById("iptvChannels");list.replaceChildren();const q=document.getElementById("iptvSearch").value.trim().toLowerCase(),sport=document.getElementById("iptvSportOnly").checked;const items=iptvChannelData.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!sport||/sport|bein|eurosport|football|soccer|racing|tennis|golf|rugby/i.test(c.name)));items.forEach(channel=>{const row=document.createElement("div");row.className="iptv-channel";const play=document.createElement("button");play.type="button";play.textContent=channel.name;play.addEventListener("click",()=>playIptv(channel.url,channel.name));const fav=document.createElement("button");fav.type="button";fav.textContent=iptvFavorites.has(channel.url)?"★":"☆";fav.setAttribute("aria-label","Favori "+channel.name);fav.addEventListener("click",()=>{iptvFavorites.has(channel.url)?iptvFavorites.delete(channel.url):iptvFavorites.add(channel.url);fav.textContent=iptvFavorites.has(channel.url)?"★":"☆"});row.append(play,fav);list.append(row)});if(!items.length){const p=document.createElement("p");p.textContent="Aucune chaîne ne correspond au filtre.";list.append(p)}}
 function playIptv(url,name){
  const video=document.getElementById("iptvVideo");video.style.display="block";
  if(iptvHls){iptvHls.destroy();iptvHls=null}
