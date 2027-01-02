@@ -53,6 +53,11 @@ assert 'localStorage.setItem("escale_resume"' in html, "Resume persistence is mi
 assert 'if(driveMode)' in html, "Fullscreen must be blocked in Drive mode"
 assert "Calendrier momentanément indisponible" in html, "Match API failure message is missing"
 assert 'pause:"games"' in html, "Legacy pause-category browser games must appear in the Games tab"
+assert 'const now=new Date();' in html and 'now.getFullYear()' in html, "Match calendar must use the browser's local date, not UTC"
+assert 'new Date().toISOString().slice(0,10)' not in html, "UTC date conversion can shift match day near midnight"
+assert 'if(!list.length){grid.innerHTML=' in html, "Empty searches must replace stale shortcut cards"
+assert 'class="match-filter-controls"' in html, "Match filter controls must use responsive layout"
+assert 'id="matchStatus" aria-live="polite"' in html, "Match updates must be announced accessibly"
 
 Path("/tmp/escale-app.js").write_text(parser.inline_scripts[-1], encoding="utf-8")
 print(f"HTML and feature checks passed; {len(parser.ids)} ids; inline application script extracted.")

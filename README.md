@@ -3,7 +3,7 @@
 Portail web personnel indépendant, conçu pour un navigateur embarqué.
 
 ## Fonctions
-- Navigation principale : Accueil, Audio, Vidéo, Navigation et Infos.
+- Navigation principale : Accueil, Audio, Vidéo, Jeux, Navigation et Infos.
 - Favoris et raccourcis personnalisés conservés localement dans le navigateur.
 - Thèmes sombre et clair.
 - Mode Conduite / Stationné manuel : le mode Conduite masque les contenus vidéo et arrête le lecteur vidéo ; il ne détecte pas l'état réel du véhicule et ne remplace pas les verrouillages de sécurité.
@@ -22,7 +22,7 @@ Les URL et identifiants saisis restent en mémoire dans l'onglet. Ils ne sont pa
 - Les alertes buts/penalties en direct ne sont pas activées : aucune source d'événements fiable et autorisée n'a encore été intégrée pour toutes les compétitions demandées. Le calendrier ESPN actuel est indicatif et ne suffit pas à garantir les événements de penalty.
 
 ## Publication
-GitHub Pages est configuré pour publier depuis main. Les changements de cette proposition sont sur feature/escale-refresh et ne seront pas publiés tant que la PR n'aura pas été fusionnée.
+GitHub Pages est configuré pour publier automatiquement depuis `main` après fusion et validation des changements.
 
 ## Sécurité et limites
 - Ne pas utiliser vidéo ou jeux en conduisant. Le mode Conduite est un filtre d'interface manuel, pas un dispositif de sécurité.

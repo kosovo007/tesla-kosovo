@@ -309,6 +309,19 @@ body.light-mode .match-league-title{background:#edf3f8;color:#244b70;border-colo
 body.light-mode .match-row{border-color:#e1e7ed}
 body.light-mode .match-time{background:#f0f5fa;color:#23415e;border-color:#cbd5df}
 
+
+/* Match panel: responsive filter controls and readable status. */
+.info-match #matchStatus{color:var(--muted);font-size:13px;line-height:1.5}
+.match-filter{display:grid;gap:7px;max-width:760px;margin:14px 0 18px}
+.match-filter>label{font-size:13px;font-weight:650;color:var(--text)}
+.match-filter>label span{font-weight:400;color:var(--muted)}
+.match-filter-controls{display:flex;align-items:stretch;gap:9px}
+.match-filter-controls input{flex:1;min-width:0;width:100%;min-height:52px;padding:11px 13px;border:1px solid #3a4b60;border-radius:10px;background:#101923;color:var(--text);font:inherit;font-size:15px}
+.match-filter-controls input:focus-visible{outline:2px solid #79c8ff;outline-offset:2px}
+.match-filter-controls .btn{min-height:52px;white-space:nowrap;font-size:14px;padding:10px 15px}
+@media(max-width:520px){.match-filter-controls{flex-direction:column}.match-filter-controls .btn{width:100%}}
+body.light-mode .match-filter-controls input{background:#fff;color:#111923;border-color:#cbd5df}
+
 </style>
 </head>
 <body>
@@ -367,7 +380,7 @@ body.light-mode .match-time{background:#f0f5fa;color:#23415e;border-color:#cbd5d
     <div class="weather-forecast" id="weatherForecast" aria-label="Prévisions météo sur cinq jours"></div>
   </section>
 
-  <section class="info-match" id="matchPanel" hidden><h2>Match du jour</h2><p id="matchStatus">Chargement du calendrier…</p><label for="teamFavorites">Équipes favorites (noms séparés par des virgules)</label><input id="teamFavorites" type="text" placeholder="Ex. Servette, PSG, Real Madrid"><button class="btn" id="saveTeams" type="button">Enregistrer mes équipes</button><div id="matchList"></div><p><a href="https://www.rts.ch/sport/" target="_blank" rel="noopener noreferrer">RTS Sport</a> · <a href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer">RTS Play</a> · <a href="https://www.blueplus.ch/" target="_blank" rel="noopener noreferrer">blue Sport</a></p></section>
+  <section class="info-match" id="matchPanel" hidden><h2>Match du jour</h2><p id="matchStatus" aria-live="polite">Chargement du calendrier…</p><div class="match-filter"><label for="teamFavorites">Équipes favorites <span>(séparées par des virgules)</span></label><div class="match-filter-controls"><input id="teamFavorites" type="text" autocomplete="off" placeholder="Ex. Servette, PSG, Real Madrid"><button class="btn" id="saveTeams" type="button">Enregistrer</button></div></div><div id="matchList"></div><p><a href="https://www.rts.ch/sport/" target="_blank" rel="noopener noreferrer">RTS Sport</a> · <a href="https://www.rts.ch/play/tv" target="_blank" rel="noopener noreferrer">RTS Play</a> · <a href="https://www.blueplus.ch/" target="_blank" rel="noopener noreferrer">blue Sport</a></p></section>
   <div class="sport-subnav" id="sportSubnav" hidden aria-label="Rubriques football">
     <button class="sport-filter active" type="button" data-sport-filter="all" aria-pressed="true">Tout</button>
     <button class="sport-filter" type="button" data-sport-filter="breaking" aria-pressed="false">⚡ Breaking</button>
@@ -529,7 +542,7 @@ function render(){
  document.getElementById("sectionTitle").textContent=labels[active]||"Résultats";
  document.getElementById("count").textContent=list.length+" raccourci"+(list.length>1?"s":"");
  const grid=document.getElementById("grid");
- if(!list.length){if(!grid.children.length)grid.innerHTML='<div class="empty">Aucun raccourci trouvé.<br>Essayez une autre recherche ou ajoutez votre propre lien.</div>';return}
+ if(!list.length){grid.innerHTML='<div class="empty">Aucun raccourci trouvé.<br>Essayez une autre recherche ou ajoutez votre propre lien.</div>';return}
  grid.innerHTML="";
  list.forEach(x=>{
   const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>saveResume(x));
@@ -640,7 +653,7 @@ async function loadMatches(){
   {id:"uefa.champions",name:"Ligue des champions"}
  ];
  try{
-  const date=new Date().toISOString().slice(0,10).replaceAll("-","");
+  const now=new Date();const date=String(now.getFullYear())+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
   const responses=await Promise.all(leagues.map(async league=>{
    const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+league.id+"/scoreboard?dates="+date);
    if(!r.ok)throw new Error("Calendrier indisponible");
