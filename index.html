@@ -292,6 +292,23 @@ body.light-mode .audio-dock{background:#fff;color:#111923;border-color:#cbd5df}b
 body.compact-mode .news-panel{padding:8px 11px;margin-bottom:10px}
 body.compact-mode .news-filter{min-height:30px;padding:5px 9px}
 
+
+/* Fixtures grouped by competition for quick scanning. */
+.info-match #matchList{display:grid;gap:14px;margin:16px 0}
+.match-league{overflow:hidden;border:1px solid #2d4054;border-radius:12px;background:linear-gradient(145deg,#141f2b,#101720)}
+.match-league-title{margin:0;padding:11px 14px;border-bottom:1px solid #34475b;background:linear-gradient(90deg,#1b3044,#172332);color:#a9d8ff;font-size:15px;font-weight:750;letter-spacing:.25px}
+.match-league-list{display:grid;gap:0}
+.match-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid #263545}
+.match-row:last-child{border-bottom:0}
+.match-row:nth-child(even){background:#ffffff05}
+.match-teams{font-size:14px;line-height:1.4;font-weight:600}
+.match-time{flex:0 0 auto;min-width:54px;text-align:center;padding:5px 8px;border:1px solid #3b526a;border-radius:7px;background:#1b2c3e;color:#d5eaff;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.match-row{align-items:flex-start;padding:10px;gap:8px}.match-teams{font-size:13px}.match-time{font-size:12px;min-width:48px}}
+body.light-mode .match-league{background:#fff;border-color:#cbd5df}
+body.light-mode .match-league-title{background:#edf3f8;color:#244b70;border-color:#cbd5df}
+body.light-mode .match-row{border-color:#e1e7ed}
+body.light-mode .match-time{background:#f0f5fa;color:#23415e;border-color:#cbd5df}
+
 </style>
 </head>
 <body>
@@ -611,7 +628,48 @@ document.getElementById("resumeBtn").addEventListener("click",()=>{if(!resumeSta
 const fullscreenBtn=document.getElementById("fullscreenBtn");function updateFullscreen(){fullscreenBtn.textContent=document.fullscreenElement?"Quitter plein écran":"Plein écran"}fullscreenBtn.addEventListener("click",async()=>{if(driveMode){alert("Le plein écran est disponible uniquement en mode Stationné.");return}try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){alert("Le navigateur embarqué ne permet pas le plein écran pour cette page.")}updateFullscreen()});document.addEventListener("fullscreenchange",updateFullscreen);
 const teamInput=document.getElementById("teamFavorites");try{teamInput.value=localStorage.getItem("escale_teams")||""}catch(e){}
 document.getElementById("saveTeams").addEventListener("click",()=>{try{localStorage.setItem("escale_teams",teamInput.value);loadMatches()}catch(e){document.getElementById("matchStatus").textContent="Impossible d’enregistrer les équipes sur cet appareil."}});
-async function loadMatches(){const box=document.getElementById("matchList"),status=document.getElementById("matchStatus");status.textContent="Recherche des rencontres du jour…";box.replaceChildren();const leagues=["eng.1","esp.1","ger.1","fra.1","ita.1","uefa.champions"];let events=[];try{const date=new Date().toISOString().slice(0,10).replaceAll("-","");const responses=await Promise.all(leagues.map(async league=>{const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/scoreboard?dates="+date);if(!r.ok)throw new Error("Calendrier indisponible");return r.json()}));responses.forEach(d=>events.push(...(d.events||[])));const teams=teamInput.value.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);if(teams.length)events=events.filter(e=>teams.some(t=>JSON.stringify(e.competitions?.[0]?.competitors||[]).toLowerCase().includes(t)));if(!events.length){status.textContent=teams.length?"Aucune rencontre trouvée pour ces équipes dans les compétitions suivies.":"Aucune rencontre trouvée aujourd’hui dans les compétitions suivies.";return}events.forEach(e=>{const p=document.createElement("p");const comp=e.competitions?.[0];const names=(comp?.competitors||[]).map(c=>c.team?.displayName||"Équipe").join(" – ");const time=e.date?new Date(e.date).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"Horaire à confirmer";p.textContent=names+" · "+time;box.append(p)});status.textContent=events.length+" rencontre(s) trouvée(s) · données ESPN non contractuelles."}catch(e){status.textContent="Calendrier momentanément indisponible. Consultez RTS Sport pour les rencontres du jour."}}
+async function loadMatches(){
+ const box=document.getElementById("matchList"),status=document.getElementById("matchStatus");
+ status.textContent="Recherche des rencontres du jour…";box.replaceChildren();
+ const leagues=[
+  {id:"eng.1",name:"Premier League"},
+  {id:"esp.1",name:"Liga"},
+  {id:"ger.1",name:"Bundesliga"},
+  {id:"fra.1",name:"Ligue 1"},
+  {id:"ita.1",name:"Serie A"},
+  {id:"uefa.champions",name:"Ligue des champions"}
+ ];
+ try{
+  const date=new Date().toISOString().slice(0,10).replaceAll("-","");
+  const responses=await Promise.all(leagues.map(async league=>{
+   const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+league.id+"/scoreboard?dates="+date);
+   if(!r.ok)throw new Error("Calendrier indisponible");
+   return {league:league.name,data:await r.json()};
+  }));
+  const teams=teamInput.value.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
+  let total=0;
+  responses.forEach(({league,data})=>{
+   const events=(data.events||[]).filter(e=>!teams.length||teams.some(t=>JSON.stringify(e.competitions?.[0]?.competitors||[]).toLowerCase().includes(t)));
+   if(!events.length)return;
+   total+=events.length;
+   const group=document.createElement("section");group.className="match-league";
+   const heading=document.createElement("h3");heading.className="match-league-title";heading.textContent=league;
+   const list=document.createElement("div");list.className="match-league-list";
+   events.forEach(e=>{
+    const comp=e.competitions?.[0];
+    const names=(comp?.competitors||[]).map(c=>c.team?.displayName||"Équipe").join(" – ");
+    const time=e.date?new Date(e.date).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}):"Horaire à confirmer";
+    const row=document.createElement("div");row.className="match-row";
+    const teamsLabel=document.createElement("strong");teamsLabel.className="match-teams";teamsLabel.textContent=names;
+    const timeLabel=document.createElement("span");timeLabel.className="match-time";timeLabel.textContent=time;
+    row.append(teamsLabel,timeLabel);list.append(row);
+   });
+   group.append(heading,list);box.append(group);
+  });
+  if(!total){status.textContent=teams.length?"Aucune rencontre trouvée pour ces équipes dans les compétitions suivies.":"Aucune rencontre trouvée aujourd’hui dans les compétitions suivies.";return}
+  status.textContent=total+" rencontre(s) trouvée(s) · données ESPN non contractuelles.";
+ }catch(e){status.textContent="Calendrier momentanément indisponible. Consultez RTS Sport pour les rencontres du jour."}
+}
 loadMatches();
 try{lightMode=localStorage.getItem("tu_theme")==="light";document.body.classList.toggle("light-mode",lightMode);document.getElementById("themeBtn").textContent=lightMode?"Thème sombre":"Thème clair";}catch(e){}
 document.getElementById("weatherRefresh").addEventListener("click",()=>{
