@@ -1,0 +1,13 @@
+{
+  "name": "escale-iptv-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private HTTPS relay for the Escale IPTV player",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

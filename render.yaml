@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: escale-iptv-relay
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: IPTV_PLAYLIST_URL
+        sync: false
+      - key: IPTV_RELAY_TOKEN
+        generateValue: true
+      - key: IPTV_ALLOWED_HOSTS
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://kosovo007.github.io
